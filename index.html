@@ -3,508 +3,1508 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hazel | Fertility, Pregnancy &amp; Baby Care</title>
-  <!-- FAVICON PLACEHOLDER: Upload your square icon to assets/favicon.png -->
-  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <title>Hazel — Conception, Pregnancy &amp; Baby Sleep Tracker</title>
+  <meta name="description" content="One calm family app from ovulation and week-by-week pregnancy to 24-hour circadian baby sleep dials, 100 first solids, and milestones. 1 plan = up to 8 caregivers.">
+  <link rel="canonical" href="https://thehazel.app/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hazel — From Conception Through Pregnancy to Parenthood">
+  <meta property="og:description" content="Cycle intelligence, weekly pregnancy tracking, smart 24h baby sleep dials, and 100 first solids—synced live across up to 8 caregivers.">
+  <meta property="og:url" content="https://thehazel.app/">
+  <meta property="og:image" content="https://thehazel.app/assets/screens/03a_Sleep_Dial_Nightfall_Option2.png">
+
+  <!-- Favicon (points directly to your uploaded logo in assets/screens) -->
+  <link rel="icon" href="assets/screens/Logo%20try%207.png" type="image/png">
+
+  <!-- Brand Fonts: Cormorant Garamond (Wordmark) + Plus Jakarta Sans (UI & Headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hazel: Pregnancy & Baby Care",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "HealthApplication",
+    "description": "Unified conception, pregnancy, circadian baby sleep, 100 first solids, and milestone tracker shared across up to 8 family caregivers.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Intervada Solutions LLC",
+      "url": "https://thehazel.app"
+    }
+  }
+  </script>
+
   <style>
     :root {
-      /* Hazel Lavender Theme Palette */
-      --primary: #9D8EC9;
-      --primary-dark: #6F5FA3;
-      --primary-deep: #564787;
-      --primary-light: #EFEBF9;
-      --accent: #D8CEF0;
-      --accent-soft: #F5F2FC;
-      --input-bg: #F3EFFB;
-      --input-border: #DFD7F2;
-      --text-main: #2D283E;
-      --text-body: #3F3954;
-      --text-muted: #6E6785;
-      --bg: #F9F8FD;
-      --surface: #FFFFFF;
-      --border: #E8E2F4;
-      --footer-bg: #1E1A2B;
-      --footer-border: #322C46;
-      --footer-heading: #EFEBF9;
-      --footer-text: #A8A0C2;
-      --radius-sm: 8px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --shadow-sm: 0 2px 8px rgba(45, 40, 62, 0.04);
-      --shadow-md: 0 12px 28px -6px rgba(111, 95, 163, 0.16), 0 8px 12px -6px rgba(45, 40, 62, 0.05);
+      /* 1. Deep Plum (Hero) */
+      --plum-top: #341129;
+      --plum-mid: #220A1B;
+      --plum-deep: #130610;
+      --plum-pill-bg: rgba(255, 228, 244, 0.1);
+      --plum-pill-border: rgba(244, 200, 226, 0.24);
+
+      /* 2. Nightfall Navy (Core Dials) */
+      --night-bg: #0B111E;
+      --night-card: #131C2E;
+      --night-border: rgba(255, 255, 255, 0.1);
+      --gold: #F3D19C;
+      --gold-soft: rgba(243, 209, 156, 0.14);
+
+      /* 3. Lavender (Unified Hub & Bento) */
+      --lav-bg: #F6F3FC;
+      --lav-soft: #EFEAF9;
+      --lav-surface: #FFFFFF;
+      --lav-primary: #7B68B6;
+      --lav-primary-dark: #5B4898;
+      --lav-accent: #D7CCF2;
+      --lav-border: #E5DDF5;
+      --text-dark: #231E34;
+      --text-body: #4A4363;
+      --text-muted: #6E6689;
+
+      /* Footer */
+      --footer-bg: #151120;
+      --footer-border: #28213B;
+      --footer-text: #A59DC0;
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      letter-spacing: -0.01em;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--lav-bg);
+      color: var(--text-dark);
+      line-height: 1.55;
+      letter-spacing: -0.012em;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    /* ================= HEADER ================= */
     header {
-      background: rgba(249, 248, 253, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border);
+      z-index: 200;
+      background: rgba(28, 9, 22, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
     .nav-container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 1.05rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       text-decoration: none;
-      color: var(--text-main);
+      color: #FFFFFF;
     }
-    /* Logo Placeholder Container: drop your logo at assets/hazel-logo.png */
     .brand-logo-slot {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #9D8EC9 0%, #D8CEF0 100%);
-      border: 1.5px dashed rgba(111, 95, 163, 0.45);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #2D1024;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(157, 142, 201, 0.22);
-    }
-    .brand-logo-slot.has-image {
-      border: none;
-      background: transparent;
     }
     .brand-logo-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
     }
     .brand-logo-fallback {
       display: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.45rem;
       color: #FFFFFF;
-      font-weight: 800;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      user-select: none;
     }
     .brand-name {
-      font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: #FFFFFF;
     }
     nav ul {
       display: flex;
       list-style: none;
-      gap: 2rem;
+      gap: 1.85rem;
       align-items: center;
     }
     nav a {
       text-decoration: none;
-      color: var(--text-muted);
+      color: rgba(255, 255, 255, 0.78);
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       transition: color 0.2s ease;
     }
-    nav a:hover, nav a.active {
-      color: var(--primary-dark);
+    nav a:hover { color: #FFFFFF; }
+    .nav-cta {
+      background: var(--gold);
+      color: #1A1208 !important;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.15s ease, filter 0.2s ease;
     }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    /* ================= SHARED PHONE FRAME ================= */
+    /* Clips the tiny light outer corner triangles on the raw iPhone captures */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .phone-frame {
+      width: 292px;
+      max-width: 100%;
+      border-radius: 14.2% / 6.85%;
+      overflow: hidden;
+      background: #090C14;
+      box-shadow:
+        0 28px 60px -12px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s ease;
+    }
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.22s ease;
+    }
+    .phone-frame.light-shadow {
+      box-shadow:
+        0 26px 55px -12px rgba(56, 41, 102, 0.28),
+        0 0 0 1px rgba(45, 40, 62, 0.08);
+    }
+
+    /* ================= 1. HERO (DEEP PLUM) ================= */
+    .hero-section {
+      background:
+        radial-gradient(circle at 78% 28%, rgba(167, 68, 129, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 15% 80%, rgba(114, 58, 158, 0.2) 0%, transparent 50%),
+        linear-gradient(165deg, var(--plum-top) 0%, var(--plum-mid) 52%, var(--plum-deep) 100%);
+      color: #FFFFFF;
+      padding: 4rem 1.5rem 5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      background: var(--plum-pill-bg);
+      border: 1px solid var(--plum-pill-border);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #F7DDF0;
+      margin-bottom: 1.35rem;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.35rem, 4.5vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.032em;
+      margin-bottom: 1.15rem;
+    }
+    .hero-copy h1 span {
+      color: var(--gold);
+    }
+    .hero-lead {
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 540px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Store Buttons + Large QR Hub */
+    .download-hub {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+    .store-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255, 255, 255, 0.96);
+      color: #120E1A;
+      text-decoration: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: 14px;
+      min-width: 205px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .store-btn:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+    }
+    .store-btn svg { flex-shrink: 0; }
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+    .store-btn-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #554D68;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .store-btn-main {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Large QR Placeholder Card */
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 0.75rem 1.1rem 0.75rem 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .qr-card:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(243, 209, 156, 0.45);
+    }
+    .qr-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 7px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .qr-center-badge {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #2D1024;
+      color: #FFFFFF;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px #FFFFFF;
+    }
+    .qr-meta {
+      max-width: 145px;
+    }
+    .qr-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .qr-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 0.2rem;
+    }
+    .qr-meta span {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.3;
+      display: block;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .trust-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    /* ================= 2. CORE DIALS (NIGHTFALL NAVY) ================= */
+    .dials-section {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(243, 209, 156, 0.08) 0%, transparent 52%),
+        var(--night-bg);
+      color: #FFFFFF;
+      padding: 5rem 1.5rem 5.25rem;
+    }
+    .section-header {
+      max-width: 680px;
+      margin: 0 auto 2.25rem;
+      text-align: center;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+    }
+    .section-kicker.lav { color: var(--lav-primary-dark); }
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      margin-bottom: 0.65rem;
+    }
+    .section-header p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .section-header.light p { color: var(--text-muted); }
+
+    /* Chronological Chapter Switcher Pills */
+    .chapter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.75rem;
+    }
+    .chapter-tab {
+      background: var(--night-card);
+      color: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--night-border);
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chapter-tab:hover {
+      color: #FFFFFF;
+      border-color: rgba(243, 209, 156, 0.35);
+    }
+    .chapter-tab.active {
+      background: var(--gold);
+      color: #16120B;
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(243, 209, 156, 0.22);
+    }
+
+    .dials-stage {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: rgba(19, 28, 46, 0.75);
+      border: 1px solid var(--night-border);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 3rem;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Theme Variant Dots Underneath Dial Phone */
+    .theme-switcher-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+    }
+    .theme-switcher-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      margin-right: 0.25rem;
+    }
+    .theme-dot-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-dot-btn.active {
+      transform: scale(1.18);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(243, 209, 156, 0.5);
+    }
+
+    .dial-info-step {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .dial-info h3 {
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+    .dial-info p {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 1rem;
+      margin-bottom: 1.45rem;
+      max-width: 470px;
+    }
+    .dial-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .dial-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 0.68rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .dial-pill span { color: var(--gold); font-weight: 800; }
+
+    /* ================= 3. UNIFIED WORKSPACE (LAVENDER) ================= */
+    .unified-section {
+      background: linear-gradient(180deg, var(--lav-soft) 0%, var(--lav-bg) 100%);
+      padding: 5rem 1.5rem 4.5rem;
+      border-bottom: 1px solid var(--lav-border);
+    }
+    .unified-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .workspace-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .ws-card {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid var(--lav-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ws-card:hover {
+      background: #FFFFFF;
+      border-color: var(--lav-accent);
+    }
+    .ws-card.active {
+      background: #FFFFFF;
+      border-color: var(--lav-primary);
+      box-shadow: 0 14px 30px -10px rgba(91, 72, 152, 0.18);
+    }
+    .ws-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+    .ws-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .ws-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--lav-soft);
+      color: var(--lav-primary-dark);
+    }
+    .ws-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .checklist-strip {
+      margin-top: 1rem;
+      padding: 0.9rem 1.15rem;
+      background: #FFFFFF;
+      border: 1px dashed var(--lav-accent);
+      border-radius: 14px;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .checklist-strip strong { color: var(--lav-primary-dark); }
+
+    /* ================= 4. SUBFUNCTIONS BENTO GRID (SOFT LAVENDER) ================= */
+    .bento-section {
+      background: var(--lav-bg);
+      padding: 4.75rem 1.5rem 5.25rem;
+    }
+    .bento-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+    .bento-card {
+      background: var(--lav-surface);
+      border: 1px solid var(--lav-border);
+      border-radius: 24px;
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(35, 30, 52, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -10px rgba(91, 72, 152, 0.15);
+    }
+    .bento-card.wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
+      padding: 1.75rem 1.75rem 0;
+      align-items: end;
+    }
+    .bento-card.wide .bento-text {
+      padding-bottom: 1.75rem;
+      align-self: center;
+    }
+    .bento-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--lav-primary-dark);
+      background: var(--lav-soft);
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    .bento-card h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+    .bento-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Cropped UI Preview Windows inside Bento Cards */
+    .bento-crop {
+      width: 100%;
+      aspect-ratio: 16 / 12;
+      border-radius: 16px 16px 0 0;
+      overflow: hidden;
+      background: #101624;
+      border: 1px solid rgba(35, 30, 52, 0.08);
+      border-bottom: none;
+      position: relative;
+    }
+    .bento-crop.light-crop { background: #F5F2FB; }
+    .bento-crop img {
+      width: 110%;
+      max-width: none;
+      margin-left: -5%;
+      display: block;
+    }
+    /* Calibrated vertical slice transforms for each screenshot */
+    .crop-solids img     { transform: translateY(-16%); }
+    .crop-perspectives   { aspect-ratio: 16 / 9.2; }
+    .crop-perspectives img { transform: translateY(-64.2%); }
+    .crop-teething img   { transform: translateY(-25.5%); }
+    .crop-growth img     { transform: translateY(-13.5%); }
+    .crop-sounds img     { transform: translateY(-14%); }
+    .crop-milestones img { transform: translateY(-18.5%); }
+
+    /* ================= 5. BOTTOM DOWNLOAD CTA & FOOTER ================= */
+    .bottom-cta-wrap {
+      background: var(--lav-bg);
+      padding: 0 1.5rem 4.5rem;
+    }
+    .bottom-cta {
+      max-width: 1120px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(167, 68, 129, 0.3) 0%, transparent 50%),
+        linear-gradient(135deg, #2B0F22 0%, #0E1525 100%);
+      border-radius: 30px;
+      padding: 3rem 3.25rem;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 24px 48px -12px rgba(25, 14, 38, 0.32);
+    }
+    .bottom-cta-copy { max-width: 500px; }
+    .bottom-cta-copy h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+    .bottom-cta-copy p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.98rem;
+    }
+
     footer {
       background: var(--footer-bg);
       color: var(--footer-text);
-      padding: 3.5rem 1.5rem 2rem;
-      font-size: 0.9rem;
+      padding: 3.5rem 1.5rem 2.25rem;
+      font-size: 0.88rem;
     }
     .footer-container {
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 2.5rem;
+      grid-template-columns: 1.8fr 1fr 1.1fr;
+      gap: 2.75rem;
+      padding-bottom: 2.25rem;
       border-bottom: 1px solid var(--footer-border);
     }
     .footer-brand-row {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       margin-bottom: 0.75rem;
     }
     .footer-brand h4 {
-      color: var(--footer-heading);
-      font-size: 1.25rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #FFFFFF;
+      font-size: 1.55rem;
       font-weight: 700;
-      margin: 0;
     }
     .footer-brand p {
       max-width: 390px;
       line-height: 1.58;
+      margin-bottom: 0.85rem;
+    }
+    .footer-medical-note {
+      font-size: 0.76rem;
+      color: rgba(165, 157, 192, 0.76);
+      max-width: 410px;
+      line-height: 1.45;
     }
     .footer-links h5 {
-      color: var(--footer-heading);
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 0.9rem;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
     }
-    .footer-links ul {
-      list-style: none;
-    }
-    .footer-links li {
-      margin-bottom: 0.55rem;
-    }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
     .footer-links a {
       color: var(--footer-text);
       text-decoration: none;
       transition: color 0.2s;
     }
-    .footer-links a:hover {
-      color: var(--accent);
-    }
+    .footer-links a:hover { color: var(--gold); }
     .footer-bottom {
       max-width: 1120px;
-      margin: 1.75rem auto 0;
+      margin: 1.6rem auto 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      font-size: 0.82rem;
-    }
-    .hero {
-      padding: 5rem 1.5rem 3.5rem;
-      text-align: center;
-      max-width: 880px;
-      margin: 0 auto;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.42rem 1.05rem;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid var(--accent);
-      border-radius: 9999px;
       font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
-    .hero h1 {
-      font-size: clamp(2.35rem, 4.8vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
-      color: var(--text-main);
-    }
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto 1.5rem;
-    }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-top: 1.25rem;
-    }
-    .hero-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-body);
-      padding: 0.45rem 0.95rem;
-      border-radius: 9999px;
-      font-size: 0.86rem;
+
+    /* Toast Notification for Pre-Launch Store/QR Placeholders */
+    .launch-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1C1429;
+      color: #FFFFFF;
+      border: 1px solid rgba(243, 209, 156, 0.45);
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      text-align: center;
+      max-width: 92vw;
     }
-    .features-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1.5rem 1.5rem 5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.75rem;
+    .launch-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .dials-stage,
+      .unified-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+      }
+      .hero-lead, .dial-info p { margin-left: auto; margin-right: auto; }
+      .download-hub, .hero-trust { justify-content: center; }
+      .dials-stage { padding: 2rem 1.5rem; }
+      .unified-grid .phone-wrap { order: -1; }
+      .bento-grid { grid-template-columns: 1fr 1fr; }
+      .bento-card.wide { grid-column: span 2; }
+      .bottom-cta { padding: 2.25rem 1.75rem; justify-content: center; text-align: center; }
     }
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent);
-    }
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-      background: var(--primary-light);
-      border: 1px solid rgba(157, 142, 201, 0.25);
-    }
-    .feature-card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.65rem;
-      color: var(--text-main);
-    }
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-    .feature-card ul {
-      list-style: none;
-      padding-top: 0.6rem;
-      border-top: 1px dashed var(--border);
-    }
-    .feature-card li {
-      font-size: 0.9rem;
-      color: var(--text-body);
-      padding: 0.35rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .feature-card li::before {
-      content: "•";
-      color: var(--primary-dark);
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-    .values-banner {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 4rem 1.5rem;
-    }
-    .values-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2.5rem;
-      text-align: left;
-    }
-    .value-item h4 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.5rem;
-      color: var(--primary-dark);
-    }
-    .value-item p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-    @media (max-width: 768px) {
-      .nav-container { flex-direction: column; gap: 0.85rem; }
-      nav ul { gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+
+    @media (max-width: 680px) {
+      .nav-container { padding: 0.75rem 1rem; }
+      nav ul { gap: 0.95rem; }
+      nav ul li.hide-mobile { display: none; }
+      .dial-pills { grid-template-columns: 1fr; text-align: left; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-card.wide {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1.5rem 0;
+      }
+      .bento-card.wide .bento-text { padding-bottom: 0.5rem; }
+      .qr-card { display: none; } /* Mobile visitors tap Store buttons directly */
+      .store-buttons { width: 100%; max-width: 280px; }
+      .store-btn { justify-content: center; width: 100%; }
       .footer-container { grid-template-columns: 1fr; gap: 2rem; }
     }
   </style>
 </head>
 <body>
+
+  <!-- STICKY HEADER (Legal links moved cleanly to footer) -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand" aria-label="Hazel Home">
-        <!-- LOGO PLACEHOLDER: Upload your logo to assets/hazel-logo.png (or replace src below).
-             Until uploaded, the clean Lavender "LOGO" badge displays automatically. -->
-        <div class="brand-logo-slot has-image">
+        <div class="brand-logo-slot">
           <img
-            src="assets/hazel-logo.png"
+            src="assets/screens/Logo%20try%207.png"
             alt="Hazel Logo"
             class="brand-logo-img"
-            onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.nextElementSibling.style.display='inline';"
+            onerror="this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='inline';}; this.src='assets/hazel-logo.png';"
           >
-          <span class="brand-logo-fallback">LOGO</span>
+          <span class="brand-logo-fallback">h</span>
         </div>
-        <div class="brand-name">Hazel</div>
+        <span class="brand-name">Hazel</span>
       </a>
-      <nav>
+      <nav aria-label="Primary Navigation">
         <ul>
-          <li><a href="index.html" class="active">Overview</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#chapters">Chapters</a></li>
+          <li class="hide-mobile"><a href="#family-sync">Family Sync</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="contact.html">Support</a></li>
+          <li><a href="#download" class="nav-cta">Get Hazel</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="badge">From Conception to Toddlerhood</div>
-      <h1>One Calm Companion for Every Chapter of Parenthood</h1>
-      <p>Hazel brings cycle intelligence, week-by-week pregnancy guidance, 24-hour circadian baby sleep dials, 100 first solids, and real-time family synchronization together in one private, ad-free space.</p>
-      <div class="hero-pills">
-        <span class="hero-pill">1 Membership = Up to 8 Family Caregivers</span>
-        <span class="hero-pill">iOS &amp; Android Real-Time Sync</span>
-        <span class="hero-pill">Zero Health-Data Selling</span>
+    <!-- 1. HERO SECTION: DEEP PLUM + NIGHTFALL SLEEP DIAL -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">1 Plan = Up to 8 Caregivers</div>
+          <h1>From conception through pregnancy to <span>parenthood.</span></h1>
+          <p class="hero-lead">
+            Stop juggling four separate apps. Hazel unites cycle tracking, week-by-week pregnancy, smart 24-hour baby sleep dials, and 100 first solids in one calm, private family space.
+          </p>
+
+          <div class="download-hub">
+            <div class="store-buttons">
+              <a href="#download" class="store-btn js-store-link" data-store="ios" aria-label="Download on the App Store">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.3c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                </svg>
+                <span class="store-btn-text">
+                  <span class="store-btn-sub">Download on the</span>
+                  <span class="store-btn-main">App Store</span>
+                </span>
+              </a>
+
+              <a href="#download" class="store-btn js-store-link" data-store="android" aria-label="Get it on Google Play">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.49-1.31V3.124c0-.51.19-.96.49-1.31zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.25 1.25 0 0 1 0 2.168l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                </svg>
+                <span class="store-btn-text">
+                  <span class="store-btn-sub">Get it on</span>
+                  <span class="store-btn-main">Google Play</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- Large Desktop QR Code Placeholder -->
+            <div class="qr-card js-qr-trigger" role="button" tabindex="0" aria-label="Scan QR code to download Hazel">
+              <div class="qr-box">
+                <!-- Stylized QR Placeholder SVG (Replace with <img src="assets/qr.png"> once live) -->
+                <svg viewBox="0 0 100 100" fill="#181224" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+                  <rect x="13" y="13" width="12" height="12" rx="2"/>
+                  <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+                  <rect x="75" y="13" width="12" height="12" rx="2"/>
+                  <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+                  <rect x="13" y="75" width="12" height="12" rx="2"/>
+                  <rect x="40" y="8" width="6" height="6" rx="1"/>
+                  <rect x="50" y="8" width="10" height="6" rx="1"/>
+                  <rect x="40" y="20" width="12" height="6" rx="1"/>
+                  <rect x="8" y="40" width="10" height="6" rx="1"/>
+                  <rect x="22" y="40" width="8" height="6" rx="1"/>
+                  <rect x="8" y="52" width="6" height="10" rx="1"/>
+                  <rect x="20" y="52" width="10" height="6" rx="1"/>
+                  <rect x="68" y="40" width="8" height="6" rx="1"/>
+                  <rect x="82" y="40" width="12" height="6" rx="1"/>
+                  <rect x="72" y="52" width="14" height="6" rx="1"/>
+                  <rect x="40" y="68" width="10" height="6" rx="1"/>
+                  <rect x="56" y="68" width="8" height="12" rx="1"/>
+                  <rect x="70" y="68" width="12" height="6" rx="1"/>
+                  <rect x="86" y="68" width="8" height="10" rx="1"/>
+                  <rect x="40" y="82" width="12" height="12" rx="2"/>
+                  <rect x="68" y="84" width="16" height="10" rx="2"/>
+                  <rect x="88" y="84" width="6" height="10" rx="1"/>
+                </svg>
+                <div class="qr-center-badge">h</div>
+              </div>
+              <div class="qr-meta">
+                <span class="qr-tag">Launching Soon</span>
+                <strong>Scan for Hazel</strong>
+                <span>One QR for iPhone &amp; Android • Up to 14 days free</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-trust">
+            <span class="trust-chip">✓ iOS &amp; Android Live Sync</span>
+            <span class="trust-chip">✓ 5 Calming Day &amp; Night Themes</span>
+            <span class="trust-chip">✓ Zero Health-Data Selling</span>
+          </div>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <img
+              src="assets/screens/03a_Sleep_Dial_Nightfall_Option2.png"
+              alt="Hazel 24-Hour Nightfall Baby Sleep Dial"
+            >
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🌸</div>
-        <h3>1. Trying to Conceive (TTC)</h3>
-        <p>Adaptive cycle tracking and ovulation insights calibrated to both regular and irregular rhythms.</p>
-        <ul>
-          <li>Menstrual cycle &amp; historical period calibration</li>
-          <li>Basal Body Temperature (BBT), LH &amp; Cervical Mucus</li>
-          <li>Fertile window &amp; ovulation predictions</li>
-          <li>PCOS, thyroid &amp; clinical context support</li>
-        </ul>
+    <!-- 2. CORE DIALS SWITCHER: NIGHTFALL NAVY (CHRONOLOGICAL: TTC -> PREGNANCY -> SLEEP) -->
+    <section id="chapters" class="dials-section">
+      <div class="section-header">
+        <span class="section-kicker">Signature Visual Dials</span>
+        <h2>Every stage at a single glance.</h2>
+        <p>Tap through Hazel’s three core chapters—designed to replace cluttered spreadsheets with calm, intuitive 24-hour and cycle rings.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">🌱</div>
-        <h3>2. Pregnancy Care</h3>
-        <p>Week-by-week fetal growth updates, gentle daily stories, and reassuring maternal wellness logs.</p>
-        <ul>
-          <li>Due Date, LMP, and Day 3 / Day 5 IVF dating</li>
-          <li>Weekly fetal development &amp; size comparisons</li>
-          <li>Fetal kick counter &amp; symptom tracking</li>
-          <li>Daily hydration, rest, and prenatal supplement logs</li>
-        </ul>
+      <div class="chapter-tabs" role="tablist" aria-label="Hazel Core Chapters">
+        <button class="chapter-tab active" role="tab" aria-selected="true" data-chapter="ttc">
+          1. Conception &amp; Cycle
+        </button>
+        <button class="chapter-tab" role="tab" aria-selected="false" data-chapter="pregnancy">
+          2. Pregnancy
+        </button>
+        <button class="chapter-tab" role="tab" aria-selected="false" data-chapter="sleep">
+          3. Infant Sleep &amp; Care
+        </button>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">🌙</div>
-        <h3>3. Circadian Sleep &amp; Daily Care</h3>
-        <p>Visual 24-hour sleep dials and smart wake windows tailored to your baby's evolving rhythm.</p>
-        <ul>
-          <li>Adaptive wake windows (with premature adjusted-age support)</li>
-          <li>One-handed nursing, bottle feeding &amp; pumping timers</li>
-          <li>Diaper tracking, bath routines &amp; pediatric drops</li>
-          <li>Built-in background sleep soundscapes &amp; lullabies</li>
-        </ul>
-      </div>
+      <div class="dials-stage">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <img
+              id="dialScreenImg"
+              src="assets/screens/01a_TTC_Dial_Ovulation.png"
+              alt="Hazel Conception and Ovulation Dial"
+            >
+          </div>
+          <!-- Live Theme Preview Switcher using your uploaded theme PNGs -->
+          <div class="theme-switcher-bar" aria-label="Preview App Themes">
+            <span class="theme-switcher-label">Theme:</span>
+            <button class="theme-dot-btn active" data-theme="featured" title="Featured View" style="background: linear-gradient(135deg, #F3D19C, #7B68B6);"></button>
+            <button class="theme-dot-btn" data-theme="lavender" title="Lavender Theme" style="background: #B8A9E0;"></button>
+            <button class="theme-dot-btn" data-theme="daylight" title="Daylight Theme" style="background: #EFE6D8;"></button>
+            <button class="theme-dot-btn" data-theme="nightfall" title="Nightfall Theme" style="background: #162035;"></button>
+          </div>
+        </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">🥑</div>
-        <h3>4. 100 First Solids &amp; Allergens</h3>
-        <p>Guided introduction to solid foods, Big 9 allergen safety ladders, and nutritious food pairings.</p>
-        <ul>
-          <li>Interactive 100 First Solids progress dial</li>
-          <li>Big 9 Allergen step-by-step reaction monitor</li>
-          <li>Bioavailable iron &amp; brain-boosting pairings</li>
-          <li>Age-appropriate puree &amp; baby-led weaning notes</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🧸</div>
-        <h3>5. Milestones &amp; Play</h3>
-        <p>Follow your baby's motor, cognitive, speech, and social growth from birth through 24 months.</p>
-        <ul>
-          <li>Stage-by-stage milestones (0 to 24 months)</li>
-          <li>Motor, cognitive, speech &amp; social checklists</li>
-          <li>Gentle daily tummy-time &amp; sensory play ideas</li>
-          <li>Grounded in established pediatric guidance</li>
-        </ul>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">👨‍👩‍👧</div>
-        <h3>6. Shared Family Circle (Up to 8)</h3>
-        <p>One Hazel Pro subscription covers the primary account owner plus up to 7 invited family caregivers.</p>
-        <ul>
-          <li>Instant 6-character code for partner, grandparents &amp; nanny</li>
-          <li>Real-time cross-platform sync across iOS &amp; Android</li>
-          <li>5 calming themes: Lavender, Daylight, Nightfall, Blossom &amp; Sky</li>
-          <li>100% ad-free experience built for 3 AM check-ins</li>
-        </ul>
+        <div class="dial-info">
+          <span id="dialStep" class="dial-info-step">Chapter 1 • Trying to Conceive</span>
+          <h3 id="dialTitle">Predict your peak fertility days with clarity.</h3>
+          <p id="dialDesc">
+            Adaptive cycle intelligence calibrated to both regular and irregular rhythms—combining calendar history with real biological ovulation signals.
+          </p>
+          <div id="dialPills" class="dial-pills">
+            <div class="dial-pill"><span>✦</span> Fertile window &amp; ovulation ring</div>
+            <div class="dial-pill"><span>✦</span> BBT, LH surge &amp; cervical fluid</div>
+            <div class="dial-pill"><span>✦</span> PCOS &amp; irregular cycle support</div>
+            <div class="dial-pill"><span>✦</span> Cycle-synced nutrition ideas</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="values-banner">
-      <div class="values-container">
-        <div class="value-item">
-          <h4>✨ Visual 24-Hour Dials</h4>
-          <p>See your baby's wake windows, 100 first solids, and daily rhythms at a single glance without digging through cluttered spreadsheets.</p>
+    <!-- 3. UNIFIED WORKSPACE: WARM LAVENDER -->
+    <section id="family-sync" class="unified-section">
+      <div class="section-header light">
+        <span class="section-kicker lav">One Shared Village</span>
+        <h2>Timeline, calendar &amp; checklists—synced across 8 caregivers.</h2>
+        <p>Partner, grandparents, or nanny join in seconds with a 6-character code across iPhone and Android—all included on one family plan.</p>
+      </div>
+
+      <div class="unified-grid">
+        <div>
+          <div class="workspace-cards" role="tablist" aria-label="Unified Family Workspace">
+            <div class="ws-card active" role="tab" tabindex="0" data-ws="assets/screens/07_Unified_workspaces_Unified_timeline_Daylight.png" data-alt="Hazel Unified Daily Timeline">
+              <div class="ws-card-top">
+                <h3>Unified Chronological Timeline</h3>
+                <span class="ws-badge">Live Feed</span>
+              </div>
+              <p>Every nap, bottle, nursing session, pumping log, diaper change, and temperature check organized in one clean daily stream—no more 3 AM "when did he eat?" texts.</p>
+            </div>
+
+            <div class="ws-card" role="tab" tabindex="0" data-ws="assets/screens/08_Unified_workspaces_Unified_calendar_Nightfall.png" data-alt="Hazel Shared Family Calendar">
+              <div class="ws-card-top">
+                <h3>Shared Family Calendar</h3>
+                <span class="ws-badge">Appointments &amp; Drops</span>
+              </div>
+              <p>Keep prenatal scans, pediatrician visits, vaccines, Vitamin D3 reminders, and family plans visible on everyone’s phone automatically.</p>
+            </div>
+
+            <div class="ws-card" role="tab" tabindex="0" data-ws="assets/screens/06_Unified_workspaces_Family_and_invites.png" data-alt="Hazel 8-Caregiver Family Circle">
+              <div class="ws-card-top">
+                <h3>1 Plan = Up to 8 Family Caregivers</h3>
+                <span class="ws-badge">6-Char Invite Code</span>
+              </div>
+              <p>Invite up to 7 trusted caregivers with a simple code. Each member gets their own login while your workspace stays isolated with AES-256 encryption.</p>
+            </div>
+          </div>
+
+          <div class="checklist-strip">
+            <span>☑️</span>
+            <div><strong>Built-in Stage Checklists:</strong> Hospital bag essentials, nursery prep, postpartum recovery, and milestone readiness—checked off together in real time.</div>
+          </div>
         </div>
-        <div class="value-item">
-          <h4>🔒 Private by Architecture</h4>
-          <p>Protected by AES-256 encryption and strict family-circle isolation. Your reproductive, pregnancy, and baby logs are never sold or shared with advertisers.</p>
+
+        <div class="phone-wrap">
+          <div class="phone-frame light-shadow">
+            <img
+              id="wsScreenImg"
+              src="assets/screens/07_Unified_workspaces_Unified_timeline_Daylight.png"
+              alt="Hazel Unified Daily Timeline"
+            >
+          </div>
         </div>
-        <div class="value-item">
-          <h4>🤝 One Plan for the Whole Village</h4>
-          <p>Whether you're logging a 3 AM feeding or checking off a first food, up to 8 trusted caregivers stay effortlessly in sync under a single family plan.</p>
+      </div>
+    </section>
+
+    <!-- 4. SUBFUNCTIONS BENTO GRID: SOFT LAVENDER -->
+    <section id="features" class="bento-section">
+      <div class="section-header light">
+        <span class="section-kicker lav">Thoughtful Built-In Tools</span>
+        <h2>Everything else you’d normally download another app for.</h2>
+        <p>From starting solids and first teeth to soothing 3 AM soundscapes—already waiting inside Hazel.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Wide Card 1: 100 First Solids & Big 9 Allergens -->
+        <article class="bento-card wide">
+          <div class="bento-text">
+            <span class="bento-tag">Starting Solids</span>
+            <h3>100 First Solids Dial &amp; Big 9 Allergen Ladder</h3>
+            <p>Track veggies, fruits, proteins, and grains toward 100 foods before age one—complete with step-by-step allergen safety tracking, iron-rich food pairings, and age-appropriate serving notes.</p>
+          </div>
+          <div class="bento-crop crop-solids">
+            <img src="assets/screens/04_Solids_Dial_Nightfall.png" alt="100 First Solids Progress Dial and Big 9 Allergens" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Card 2: Fruit & Animal Size Comparisons -->
+        <article class="bento-card">
+          <div>
+            <span class="bento-tag">Weekly Wonder</span>
+            <h3>Fruit &amp; Animal Comparisons</h3>
+            <p>See how your baby grows week by week alongside playful fruit and wildlife size perspectives.</p>
+          </div>
+          <div class="bento-crop light-crop crop-perspectives">
+            <img src="assets/screens/02_Pregnancy_Dial.png" alt="Weekly Fetus, Fruit and Animal Size Comparison" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Card 3: Interactive 20-Tooth Dental Map -->
+        <article class="bento-card">
+          <div>
+            <span class="bento-tag">Teething</span>
+            <h3>20-Tooth Mirror Dental Map</h3>
+            <p>Tap any primary tooth to log budding or eruption dates with soothing stage-specific relief tips.</p>
+          </div>
+          <div class="bento-crop light-crop crop-teething">
+            <img src="assets/screens/05b_Milestones_Teething_tracker.png" alt="Interactive 20-Tooth Baby Teething Tracker" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Card 4: WHO Growth & Pregnancy Curves -->
+        <article class="bento-card">
+          <div>
+            <span class="bento-tag">Biometrics</span>
+            <h3>Growth &amp; WHO Curves</h3>
+            <p>Log maternal pregnancy weight or infant weight, length, and head circumference against clear reference curves.</p>
+          </div>
+          <div class="bento-crop light-crop crop-growth">
+            <img src="assets/screens/02_Pregnancy_Dial_Growth%20tracker.png" alt="Growth Tracker and Percentile Curves" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Card 5: Sleep Sounds, Stats & 3 AM Red Light -->
+        <article class="bento-card">
+          <div>
+            <span class="bento-tag">Night Nursery</span>
+            <h3>Sleep Sounds &amp; 3 AM Red Light</h3>
+            <p>Play background white noise, rain, and lullabies while preserving night vision with a built-in nursery red light and sleep stats.</p>
+          </div>
+          <div class="bento-crop crop-sounds">
+            <img src="assets/screens/03d_Sleep_Sounds_Nightfall.png" alt="Nursery Sleep Sounds and Nightfall Player" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Wide-feel balanced Card 6: Milestones & Guided Play (spans full width on 3-col if needed, or clean 3rd col!) -->
+      </div>
+
+      <!-- Second compact highlight row for Milestones & Live Timers -->
+      <div class="bento-grid" style="margin-top: 1.35rem;">
+        <article class="bento-card wide" style="grid-column: span 3; grid-template-columns: 1.15fr 0.85fr;">
+          <div class="bento-text">
+            <span class="bento-tag">0–24 Months Development</span>
+            <h3>Milestones Ring, Guided Play &amp; Lock-Screen Timers</h3>
+            <p>Follow Motor, Cognitive, Speech, and Social skills from birth to age two with gentle floor-play ideas—paired with one-handed nursing, bottle, pumping, and fetal kick timers that stay live on your lock screen.</p>
+          </div>
+          <div class="bento-crop light-crop crop-milestones" style="aspect-ratio: 16 / 9.5;">
+            <img src="assets/screens/05a_Milestones_Dial.png" alt="Motor, Cognitive, Speech and Social Milestones Dial" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. BOTTOM DOWNLOAD CARD -->
+    <section id="download" class="bottom-cta-wrap">
+      <div class="bottom-cta">
+        <div class="bottom-cta-copy">
+          <span class="section-kicker">Ready for Calmer Routines?</span>
+          <h2>Start your free trial with your whole family circle.</h2>
+          <p>Try Hazel Pro free for up to 14 days on iPhone, iPad, and Android. One subscription unlocks up to 8 caregivers—with zero ads and zero health-data selling.</p>
+        </div>
+
+        <div class="download-hub" style="margin-bottom: 0;">
+          <div class="store-buttons">
+            <a href="#download" class="store-btn js-store-link" data-store="ios">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.3c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+              </svg>
+              <span class="store-btn-text">
+                <span class="store-btn-sub">Download on the</span>
+                <span class="store-btn-main">App Store</span>
+              </span>
+            </a>
+
+            <a href="#download" class="store-btn js-store-link" data-store="android">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.49-1.31V3.124c0-.51.19-.96.49-1.31zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.25 1.25 0 0 1 0 2.168l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <span class="store-btn-text">
+                <span class="store-btn-sub">Get it on</span>
+                <span class="store-btn-main">Google Play</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="qr-card js-qr-trigger" role="button" tabindex="0" aria-label="Scan QR code to download Hazel">
+            <div class="qr-box">
+              <svg viewBox="0 0 100 100" fill="#181224" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+                <rect x="13" y="13" width="12" height="12" rx="2"/>
+                <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+                <rect x="75" y="13" width="12" height="12" rx="2"/>
+                <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+                <rect x="13" y="75" width="12" height="12" rx="2"/>
+                <rect x="40" y="8" width="6" height="6" rx="1"/>
+                <rect x="50" y="8" width="10" height="6" rx="1"/>
+                <rect x="40" y="20" width="12" height="6" rx="1"/>
+                <rect x="8" y="40" width="10" height="6" rx="1"/>
+                <rect x="22" y="40" width="8" height="6" rx="1"/>
+                <rect x="8" y="52" width="6" height="10" rx="1"/>
+                <rect x="20" y="52" width="10" height="6" rx="1"/>
+                <rect x="68" y="40" width="8" height="6" rx="1"/>
+                <rect x="82" y="40" width="12" height="6" rx="1"/>
+                <rect x="72" y="52" width="14" height="6" rx="1"/>
+                <rect x="40" y="68" width="10" height="6" rx="1"/>
+                <rect x="56" y="68" width="8" height="12" rx="1"/>
+                <rect x="70" y="68" width="12" height="6" rx="1"/>
+                <rect x="86" y="68" width="8" height="10" rx="1"/>
+                <rect x="40" y="82" width="12" height="12" rx="2"/>
+                <rect x="68" y="84" width="16" height="10" rx="2"/>
+                <rect x="88" y="84" width="6" height="10" rx="1"/>
+              </svg>
+              <div class="qr-center-badge">h</div>
+            </div>
+            <div class="qr-meta">
+              <span class="qr-tag">QR Placeholder</span>
+              <strong>Scan with camera</strong>
+              <span>Direct link goes live right after store approval</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER (All Legal, Privacy, GDPR, US Health & Deletion links preserved) -->
   <footer>
     <div class="footer-container">
       <div class="footer-brand">
         <div class="footer-brand-row">
-          <!-- FOOTER LOGO PLACEHOLDER: Uses the same assets/hazel-logo.png path -->
-          <div class="brand-logo-slot has-image" style="width: 34px; height: 34px; border-radius: 10px;">
+          <div class="brand-logo-slot" style="width: 34px; height: 34px; border-radius: 10px;">
             <img
-              src="assets/hazel-logo.png"
+              src="assets/screens/Logo%20try%207.png"
               alt="Hazel Logo"
               class="brand-logo-img"
-              onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.nextElementSibling.style.display='inline';"
+              onerror="this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='inline';}; this.src='assets/hazel-logo.png';"
             >
-            <span class="brand-logo-fallback" style="font-size: 0.6rem;">LOGO</span>
+            <span class="brand-logo-fallback" style="font-size: 1.2rem;">h</span>
           </div>
           <h4>Hazel</h4>
         </div>
         <p>A calm, unified companion supporting growing families from fertility and pregnancy through baby sleep, first foods, and early milestones.</p>
+        <div class="footer-medical-note">
+          Hazel is for informational and routine-tracking purposes only and is not a medical or contraceptive device. Always consult a qualified physician or pediatrician for medical advice.
+        </div>
       </div>
+
       <div class="footer-links">
-        <h5>Legal</h5>
+        <h5>Explore &amp; Support</h5>
+        <ul>
+          <li><a href="#chapters">Signature Dials</a></li>
+          <li><a href="#family-sync">Family Workspace</a></li>
+          <li><a href="#features">All Features</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+          <li><a href="mailto:support@thehazel.app">support@thehazel.app</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h5>Legal &amp; Privacy</h5>
         <ul>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy.html#us-state-privacy">US Consumer Health Notice</a></li>
           <li><a href="privacy.html#gdpr">EU / UK / Swiss GDPR</a></li>
-        </ul>
-      </div>
-      <div class="footer-links">
-        <h5>Support</h5>
-        <ul>
-          <li><a href="contact.html">Contact Support</a></li>
           <li><a href="privacy.html#account-deletion">Account &amp; Data Deletion</a></li>
-          <li><a href="mailto:support@thehazel.app">support@thehazel.app</a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
       <div>© 2026 Intervada Solutions LLC. All rights reserved.</div>
-      <div>Privacy-first family tracking • Zero health-data ad sharing</div>
+      <div>AES-256 encrypted • Zero health-data ad sharing</div>
     </div>
   </footer>
+
+  <!-- Pre-Launch Toast Banner -->
+  <div id="launchToast" class="launch-toast" role="status" aria-live="polite">
+    ✨ Hazel v1.0 is in final App Store &amp; Google Play review — launching very soon!
+  </div>
+
+  <script>
+    // =========================================================================
+    // PASTE LIVE STORE URLS HERE ONCE APPROVED (Leaves toast active while empty)
+    // =========================================================================
+    const STORE_LINKS = {
+      ios: "",     // e.g. "https://apps.apple.com/app/id6833201529"
+      android: ""  // e.g. "https://play.google.com/store/apps/details?id=com.hazel.app.hazel"
+    };
+
+    // 1. Store & QR Placeholder Click Handler
+    const toast = document.getElementById('launchToast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
+    }
+
+    document.querySelectorAll('.js-store-link').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const platform = btn.dataset.store;
+        const liveUrl = STORE_LINKS[platform];
+        if (liveUrl) {
+          window.open(liveUrl, '_blank', 'noopener');
+        } else {
+          e.preventDefault();
+          const label = platform === 'ios' ? 'App Store' : 'Google Play';
+          showToast(`✨ Hazel is in final ${label} review — launching this month!`);
+        }
+      });
+    });
+
+    document.querySelectorAll('.js-qr-trigger').forEach((qr) => {
+      qr.addEventListener('click', () => {
+        if (STORE_LINKS.ios || STORE_LINKS.android) {
+          window.open(STORE_LINKS.ios || STORE_LINKS.android, '_blank', 'noopener');
+        } else {
+          showToast('📱 QR download code activates automatically once store review completes!');
+        }
+      });
+    });
+
+    // 2. Interactive 3-Chapter Dials + Theme Variant Switcher
+    const CHAPTER_DATA = {
+      ttc: {
+        step: "Chapter 1 • Trying to Conceive",
+        title: "Predict your peak fertility days with clarity.",
+        desc: "Adaptive cycle intelligence calibrated to both regular and irregular rhythms—combining calendar history with real biological ovulation signals.",
+        alt: "Hazel Conception and Ovulation Dial",
+        pills: [
+          "Fertile window & ovulation ring",
+          "BBT, LH surge & cervical fluid",
+          "PCOS & irregular cycle support",
+          "Cycle-synced nutrition ideas"
+        ],
+        screens: {
+          featured: "assets/screens/01a_TTC_Dial_Ovulation.png",
+          lavender: "assets/screens/01a_TTC_Dial.png",
+          daylight: "assets/screens/01a_TTC_Dial_Daylight.png",
+          nightfall: "assets/screens/01a_TTC_Dial_Nightfall.png"
+        }
+      },
+      pregnancy: {
+        step: "Chapter 2 • Week-by-Week Pregnancy",
+        title: "Follow every week from positive test to hospital bag.",
+        desc: "Reassuring daily pregnancy stories, fetal size perspectives, and maternal wellness logs—with seamless one-tap graduation when baby arrives.",
+        alt: "Hazel Week-by-Week Pregnancy Dial",
+        pills: [
+          "LMP, scan & Day 3 / Day 5 IVF dating",
+          "Fetus, fruit & animal comparisons",
+          "Kick counter & symptom tracking",
+          "Hydration, weight & prenatal logs"
+        ],
+        screens: {
+          featured: "assets/screens/02_Pregnancy_Dial.png",
+          lavender: "assets/screens/02_Pregnancy_Dial.png",
+          daylight: "assets/screens/02_Pregnancy_Dial_Daylight.png",
+          nightfall: "assets/screens/02_Pregnancy_Dial_Nightfall.png"
+        }
+      },
+      sleep: {
+        step: "Chapter 3 • Infant Sleep & Daily Care",
+        title: "Know your baby’s next nap, bedtime and wake window.",
+        desc: "Visual 24-hour circadian sleep dials that adapt dynamically to short naps, wake times, and premature adjusted age—built for one-handed 3 AM check-ins.",
+        alt: "Hazel 24-Hour Baby Sleep Dial",
+        pills: [
+          "Adaptive wake windows & adjusted age",
+          "Nursing, bottle & pumping timers",
+          "Diapers, temperature & vitamin drops",
+          "Nursery sleep sounds & 3 AM red light"
+        ],
+        screens: {
+          featured: "assets/screens/03a_Sleep_Dial_Nightfall.png",
+          lavender: "assets/screens/03a_Sleep_Dial.png",
+          daylight: "assets/screens/03b_Sleep_Dial_02.png",
+          nightfall: "assets/screens/03a_Sleep_Dial_Nightfall_Option2.png"
+        }
+      }
+    };
+
+    let activeChapter = 'ttc';
+    let activeTheme = 'featured';
+
+    const dialImg = document.getElementById('dialScreenImg');
+    const dialStep = document.getElementById('dialStep');
+    const dialTitle = document.getElementById('dialTitle');
+    const dialDesc = document.getElementById('dialDesc');
+    const dialPills = document.getElementById('dialPills');
+    const chapterTabs = document.querySelectorAll('.chapter-tab');
+    const themeBtns = document.querySelectorAll('.theme-dot-btn');
+
+    function renderChapter() {
+      const data = CHAPTER_DATA[activeChapter];
+      dialImg.style.opacity = '0.35';
+      setTimeout(() => {
+        dialImg.src = data.screens[activeTheme] || data.screens.featured;
+        dialImg.alt = data.alt;
+        dialImg.style.opacity = '1';
+      }, 110);
+
+      dialStep.textContent = data.step;
+      dialTitle.textContent = data.title;
+      dialDesc.textContent = data.desc;
+      dialPills.innerHTML = data.pills
+        .map((p) => `<div class="dial-pill"><span>✦</span> ${p}</div>`)
+        .join('');
+    }
+
+    chapterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        chapterTabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        activeChapter = tab.dataset.chapter;
+        activeTheme = 'featured';
+        themeBtns.forEach((b) => b.classList.toggle('active', b.dataset.theme === 'featured'));
+        renderChapter();
+      });
+    });
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        themeBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTheme = btn.dataset.theme;
+        renderChapter();
+      });
+    });
+
+    // 3. Unified Workspace Switcher
+    const wsCards = document.querySelectorAll('.ws-card');
+    const wsImg = document.getElementById('wsScreenImg');
+
+    wsCards.forEach((card) => {
+      const activate = () => {
+        wsCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        wsImg.style.opacity = '0.35';
+        setTimeout(() => {
+          wsImg.src = card.dataset.ws;
+          wsImg.alt = card.dataset.alt;
+          wsImg.style.opacity = '1';
+        }, 110);
+      };
+      card.addEventListener('click', activate);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
