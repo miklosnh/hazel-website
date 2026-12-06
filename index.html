@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hazel — Conception, Pregnancy &amp; Baby Sleep Tracker</title>
-  <meta name="description" content="One calm family app from ovulation and week-by-week pregnancy to 24-hour circadian baby sleep dials, 100 first solids, and milestones. 1 plan = up to 8 caregivers.">
+  <title>Hazel | Conception, Pregnancy &amp; Baby Care</title>
+  <meta name="description" content="Your calm support across every chapter of parenthood. Cycle tracking, week-by-week pregnancy, smart 24-hour baby sleep, and 100 first solids for up to 8 caregivers.">
   <link rel="canonical" href="https://thehazel.app/">
 
-  <!-- Open Graph / Social Sharing -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hazel — From Conception Through Pregnancy to Parenthood">
-  <meta property="og:description" content="Cycle intelligence, weekly pregnancy tracking, smart 24h baby sleep dials, and 100 first solids—synced live across up to 8 caregivers.">
+  <meta property="og:title" content="Hazel | From Conception Through Pregnancy to Parenthood">
+  <meta property="og:description" content="Cycle tracking, week-by-week pregnancy, smart 24-hour baby sleep, and infant care in one private family app.">
   <meta property="og:url" content="https://thehazel.app/">
   <meta property="og:image" content="https://thehazel.app/assets/screens/03a_Sleep_Dial_Nightfall_Option2.png">
 
-  <!-- Favicon (points directly to your uploaded logo in assets/screens) -->
+  <!-- Favicon -->
   <link rel="icon" href="assets/screens/Logo%20try%207.png" type="image/png">
 
-  <!-- Brand Fonts: Cormorant Garamond (Wordmark) + Plus Jakarta Sans (UI & Headings) -->
+  <!-- Preload Hero & Initial Dial Screenshots to Prevent Lag -->
+  <link rel="preload" as="image" href="assets/screens/03a_Sleep_Dial_Nightfall_Option2.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/screens/01a_TTC_Dial.png">
+
+  <!-- Brand Fonts: Cormorant Garamond Italic + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Structured Data for Search Engines -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,7 +34,7 @@
     "name": "Hazel: Pregnancy & Baby Care",
     "operatingSystem": "iOS, Android",
     "applicationCategory": "HealthApplication",
-    "description": "Unified conception, pregnancy, circadian baby sleep, 100 first solids, and milestone tracker shared across up to 8 family caregivers.",
+    "description": "Conception, pregnancy, 24-hour baby sleep, 100 first solids, and milestone tracker shared across up to 8 family caregivers.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -60,7 +64,7 @@
       --gold: #F3D19C;
       --gold-soft: rgba(243, 209, 156, 0.14);
 
-      /* 3. Lavender (Unified Hub & Bento) */
+      /* 3. Lavender (Unified Hub & Subfunctions) */
       --lav-bg: #F6F3FC;
       --lav-soft: #EFEAF9;
       --lav-surface: #FFFFFF;
@@ -77,7 +81,6 @@
       --footer-border: #28213B;
       --footer-text: #A59DC0;
 
-      --radius-sm: 12px;
       --radius-md: 20px;
       --radius-lg: 28px;
     }
@@ -99,7 +102,7 @@
       position: sticky;
       top: 0;
       z-index: 200;
-      background: rgba(28, 9, 22, 0.86);
+      background: rgba(28, 9, 22, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
@@ -116,7 +119,7 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.68rem;
       text-decoration: none;
       color: #FFFFFF;
     }
@@ -148,9 +151,10 @@
     }
     .brand-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
       font-weight: 700;
-      font-size: 1.75rem;
-      letter-spacing: -0.01em;
+      font-size: 1.85rem;
+      letter-spacing: 0.01em;
       line-height: 1;
       color: #FFFFFF;
     }
@@ -162,7 +166,7 @@
     }
     nav a {
       text-decoration: none;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
       font-weight: 600;
       font-size: 0.92rem;
       transition: color 0.2s ease;
@@ -182,34 +186,25 @@
       filter: brightness(1.05);
     }
 
-    /* ================= SHARED PHONE FRAME ================= */
-    /* Clips the tiny light outer corner triangles on the raw iPhone captures */
+    /* ================= FRAMELESS PHONE DISPLAY ================= */
+    /* Screenshots already have their native iPhone hardware bezel */
     .phone-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    .phone-frame {
-      width: 292px;
+    .phone-img {
+      width: 288px;
       max-width: 100%;
-      border-radius: 14.2% / 6.85%;
-      overflow: hidden;
-      background: #090C14;
-      box-shadow:
-        0 28px 60px -12px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(255, 255, 255, 0.12);
-      transition: transform 0.3s ease;
-    }
-    .phone-frame img {
-      width: 100%;
       height: auto;
       display: block;
-      transition: opacity 0.22s ease;
+      background: transparent;
+      border-radius: 44px;
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.48));
+      transition: opacity 0.16s ease, transform 0.25s ease;
     }
-    .phone-frame.light-shadow {
-      box-shadow:
-        0 26px 55px -12px rgba(56, 41, 102, 0.28),
-        0 0 0 1px rgba(45, 40, 62, 0.08);
+    .phone-img.light-shadow {
+      filter: drop-shadow(0 22px 40px rgba(48, 35, 92, 0.22));
     }
 
     /* ================= 1. HERO (DEEP PLUM) ================= */
@@ -219,7 +214,7 @@
         radial-gradient(circle at 15% 80%, rgba(114, 58, 158, 0.2) 0%, transparent 50%),
         linear-gradient(165deg, var(--plum-top) 0%, var(--plum-mid) 52%, var(--plum-deep) 100%);
       color: #FFFFFF;
-      padding: 4rem 1.5rem 5rem;
+      padding: 3.75rem 1.5rem 4.75rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .hero-grid {
@@ -227,7 +222,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
-      gap: 3.5rem;
+      gap: 3.25rem;
       align-items: center;
     }
     .eyebrow-pill {
@@ -243,10 +238,10 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: #F7DDF0;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
     .hero-copy h1 {
-      font-size: clamp(2.35rem, 4.5vw, 3.65rem);
+      font-size: clamp(2.35rem, 4.5vw, 3.6rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.032em;
@@ -256,11 +251,11 @@
       color: var(--gold);
     }
     .hero-lead {
-      font-size: 1.12rem;
-      color: rgba(255, 255, 255, 0.8);
-      max-width: 540px;
-      margin-bottom: 2rem;
-      line-height: 1.6;
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 535px;
+      margin-bottom: 1.9rem;
+      line-height: 1.62;
     }
 
     /* Store Buttons + Large QR Hub */
@@ -269,7 +264,7 @@
       align-items: center;
       gap: 1.35rem;
       flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.65rem;
     }
     .store-buttons {
       display: flex;
@@ -360,9 +355,7 @@
       justify-content: center;
       box-shadow: 0 0 0 3px #FFFFFF;
     }
-    .qr-meta {
-      max-width: 145px;
-    }
+    .qr-meta { max-width: 148px; }
     .qr-tag {
       display: inline-block;
       font-size: 0.66rem;
@@ -381,8 +374,8 @@
     }
     .qr-meta span {
       font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.68);
-      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.32;
       display: block;
     }
 
@@ -394,7 +387,7 @@
     .trust-chip {
       font-size: 0.8rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.86);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.11);
       padding: 0.38rem 0.85rem;
@@ -433,7 +426,7 @@
     }
     .section-header p {
       font-size: 1.02rem;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.74);
     }
     .section-header.light p { color: var(--text-muted); }
 
@@ -481,35 +474,43 @@
       align-items: center;
     }
 
-    /* Theme Variant Dots Underneath Dial Phone */
+    /* 3-Theme Switcher Bar (Daylight, Lavender, Nightfall) */
     .theme-switcher-bar {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      margin-top: 1rem;
+      gap: 0.55rem;
+      margin-top: 1.1rem;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.38rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.42rem 0.9rem;
       border-radius: 999px;
     }
     .theme-switcher-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.68);
-      margin-right: 0.25rem;
+      color: rgba(255, 255, 255, 0.75);
+      margin-right: 0.15rem;
     }
     .theme-dot-btn {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.28);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .theme-dot-btn:hover { transform: scale(1.1); }
     .theme-dot-btn.active {
       transform: scale(1.18);
       border-color: #FFFFFF;
-      box-shadow: 0 0 0 2px rgba(243, 209, 156, 0.5);
+      box-shadow: 0 0 0 2px rgba(243, 209, 156, 0.65);
+    }
+    .theme-active-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 58px;
+      margin-left: 0.15rem;
     }
 
     .dial-info-step {
@@ -532,10 +533,11 @@
       margin-bottom: 0.75rem;
     }
     .dial-info p {
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.78);
       font-size: 1rem;
       margin-bottom: 1.45rem;
       max-width: 470px;
+      line-height: 1.6;
     }
     .dial-pills {
       display: grid;
@@ -598,6 +600,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 0.35rem;
+      gap: 0.5rem;
     }
     .ws-card h3 {
       font-size: 1.08rem;
@@ -611,11 +614,12 @@
       border-radius: 999px;
       background: var(--lav-soft);
       color: var(--lav-primary-dark);
+      white-space: nowrap;
     }
     .ws-card p {
       font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.48;
+      line-height: 1.5;
     }
     .checklist-strip {
       margin-top: 1rem;
@@ -623,7 +627,7 @@
       background: #FFFFFF;
       border: 1px dashed var(--lav-accent);
       border-radius: 14px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-body);
       display: flex;
       align-items: center;
@@ -631,98 +635,68 @@
     }
     .checklist-strip strong { color: var(--lav-primary-dark); }
 
-    /* ================= 4. SUBFUNCTIONS BENTO GRID (SOFT LAVENDER) ================= */
-    .bento-section {
+    /* ================= 4. SUBFUNCTIONS 3x2 GRID (FULL PHONES + COPY UNDER) ================= */
+    .features-section {
       background: var(--lav-bg);
       padding: 4.75rem 1.5rem 5.25rem;
     }
-    .bento-grid {
+    .features-grid-3x2 {
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.35rem;
+      gap: 1.65rem;
     }
-    .bento-card {
+    .subfeature-card {
       background: var(--lav-surface);
       border: 1px solid var(--lav-border);
-      border-radius: 24px;
-      padding: 1.5rem 1.5rem 0;
+      border-radius: 26px;
+      padding: 1.75rem 1.4rem 1.65rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(35, 30, 52, 0.04);
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(35, 30, 52, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .bento-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 32px -10px rgba(91, 72, 152, 0.15);
+    .subfeature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px -10px rgba(91, 72, 152, 0.16);
     }
-    .bento-card.wide {
-      grid-column: span 2;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 1.25rem;
-      padding: 1.75rem 1.75rem 0;
-      align-items: end;
+    .subfeature-phone {
+      width: 214px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 1.35rem;
+      border-radius: 34px;
+      filter: drop-shadow(0 14px 26px rgba(35, 30, 52, 0.16));
     }
-    .bento-card.wide .bento-text {
-      padding-bottom: 1.75rem;
-      align-self: center;
-    }
-    .bento-tag {
+    .subfeature-tag {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--lav-primary-dark);
       background: var(--lav-soft);
-      padding: 0.26rem 0.68rem;
+      padding: 0.24rem 0.68rem;
       border-radius: 999px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
-    .bento-card h3 {
-      font-size: 1.16rem;
+    .subfeature-card h3 {
+      font-size: 1.14rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-dark);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.42rem;
     }
-    .bento-card p {
-      font-size: 0.88rem;
+    .subfeature-card p {
+      font-size: 0.89rem;
       color: var(--text-muted);
-      line-height: 1.48;
-      margin-bottom: 1.15rem;
+      line-height: 1.52;
+      max-width: 295px;
     }
-
-    /* Cropped UI Preview Windows inside Bento Cards */
-    .bento-crop {
-      width: 100%;
-      aspect-ratio: 16 / 12;
-      border-radius: 16px 16px 0 0;
-      overflow: hidden;
-      background: #101624;
-      border: 1px solid rgba(35, 30, 52, 0.08);
-      border-bottom: none;
-      position: relative;
-    }
-    .bento-crop.light-crop { background: #F5F2FB; }
-    .bento-crop img {
-      width: 110%;
-      max-width: none;
-      margin-left: -5%;
-      display: block;
-    }
-    /* Calibrated vertical slice transforms for each screenshot */
-    .crop-solids img     { transform: translateY(-16%); }
-    .crop-perspectives   { aspect-ratio: 16 / 9.2; }
-    .crop-perspectives img { transform: translateY(-64.2%); }
-    .crop-teething img   { transform: translateY(-25.5%); }
-    .crop-growth img     { transform: translateY(-13.5%); }
-    .crop-sounds img     { transform: translateY(-14%); }
-    .crop-milestones img { transform: translateY(-18.5%); }
 
     /* ================= 5. BOTTOM DOWNLOAD CTA & FOOTER ================= */
     .bottom-cta-wrap {
@@ -754,8 +728,9 @@
       margin-bottom: 0.65rem;
     }
     .bottom-cta-copy p {
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
       font-size: 0.98rem;
+      line-height: 1.58;
     }
 
     footer {
@@ -781,8 +756,9 @@
     }
     .footer-brand h4 {
       font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
       color: #FFFFFF;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 700;
     }
     .footer-brand p {
@@ -794,7 +770,7 @@
       font-size: 0.76rem;
       color: rgba(165, 157, 192, 0.76);
       max-width: 410px;
-      line-height: 1.45;
+      line-height: 1.48;
     }
     .footer-links h5 {
       color: #FFFFFF;
@@ -858,10 +834,9 @@
       }
       .hero-lead, .dial-info p { margin-left: auto; margin-right: auto; }
       .download-hub, .hero-trust { justify-content: center; }
-      .dials-stage { padding: 2rem 1.5rem; }
+      .dials-stage { padding: 2.25rem 1.5rem; }
       .unified-grid .phone-wrap { order: -1; }
-      .bento-grid { grid-template-columns: 1fr 1fr; }
-      .bento-card.wide { grid-column: span 2; }
+      .features-grid-3x2 { grid-template-columns: repeat(2, 1fr); }
       .bottom-cta { padding: 2.25rem 1.75rem; justify-content: center; text-align: center; }
     }
 
@@ -870,14 +845,8 @@
       nav ul { gap: 0.95rem; }
       nav ul li.hide-mobile { display: none; }
       .dial-pills { grid-template-columns: 1fr; text-align: left; }
-      .bento-grid { grid-template-columns: 1fr; }
-      .bento-card.wide {
-        grid-column: span 1;
-        grid-template-columns: 1fr;
-        padding: 1.5rem 1.5rem 0;
-      }
-      .bento-card.wide .bento-text { padding-bottom: 0.5rem; }
-      .qr-card { display: none; } /* Mobile visitors tap Store buttons directly */
+      .features-grid-3x2 { grid-template-columns: 1fr; }
+      .qr-card { display: none; }
       .store-buttons { width: 100%; max-width: 280px; }
       .store-btn { justify-content: center; width: 100%; }
       .footer-container { grid-template-columns: 1fr; gap: 2rem; }
@@ -886,7 +855,7 @@
 </head>
 <body>
 
-  <!-- STICKY HEADER (Legal links moved cleanly to footer) -->
+  <!-- STICKY HEADER -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand" aria-label="Hazel Home">
@@ -914,14 +883,14 @@
   </header>
 
   <main>
-    <!-- 1. HERO SECTION: DEEP PLUM + NIGHTFALL SLEEP DIAL -->
+    <!-- 1. HERO SECTION: DEEP PLUM + FRAMELESS NIGHTFALL SLEEP DIAL -->
     <section class="hero-section">
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-pill">1 Plan = Up to 8 Caregivers</div>
           <h1>From conception through pregnancy to <span>parenthood.</span></h1>
           <p class="hero-lead">
-            Stop juggling four separate apps. Hazel unites cycle tracking, week-by-week pregnancy, smart 24-hour baby sleep dials, and 100 first solids in one calm, private family space.
+            Your calm support across every chapter of your journey. Cycle tracking, week-by-week pregnancy, smart 24-hour baby sleep, and infant care together in one private family space.
           </p>
 
           <div class="download-hub">
@@ -950,7 +919,6 @@
             <!-- Large Desktop QR Code Placeholder -->
             <div class="qr-card js-qr-trigger" role="button" tabindex="0" aria-label="Scan QR code to download Hazel">
               <div class="qr-box">
-                <!-- Stylized QR Placeholder SVG (Replace with <img src="assets/qr.png"> once live) -->
                 <svg viewBox="0 0 100 100" fill="#181224" xmlns="http://www.w3.org/2000/svg">
                   <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
                   <rect x="13" y="13" width="12" height="12" rx="2"/>
@@ -989,27 +957,30 @@
           <div class="hero-trust">
             <span class="trust-chip">✓ iOS &amp; Android Live Sync</span>
             <span class="trust-chip">✓ 5 Calming Day &amp; Night Themes</span>
-            <span class="trust-chip">✓ Zero Health-Data Selling</span>
+            <span class="trust-chip">✓ Private &amp; Ad Free</span>
           </div>
         </div>
 
         <div class="phone-wrap">
-          <div class="phone-frame">
-            <img
-              src="assets/screens/03a_Sleep_Dial_Nightfall_Option2.png"
-              alt="Hazel 24-Hour Nightfall Baby Sleep Dial"
-            >
-          </div>
+          <img
+            src="assets/screens/03a_Sleep_Dial_Nightfall_Option2.png"
+            alt="Hazel 24-Hour Nightfall Baby Sleep Dial"
+            class="phone-img"
+            width="288"
+            height="626"
+            fetchpriority="high"
+            decoding="async"
+          >
         </div>
       </div>
     </section>
 
-    <!-- 2. CORE DIALS SWITCHER: NIGHTFALL NAVY (CHRONOLOGICAL: TTC -> PREGNANCY -> SLEEP) -->
+    <!-- 2. CORE DIALS SWITCHER: NIGHTFALL NAVY -->
     <section id="chapters" class="dials-section">
       <div class="section-header">
         <span class="section-kicker">Signature Visual Dials</span>
-        <h2>Every stage at a single glance.</h2>
-        <p>Tap through Hazel’s three core chapters—designed to replace cluttered spreadsheets with calm, intuitive 24-hour and cycle rings.</p>
+        <h2>Every chapter at a single glance.</h2>
+        <p>Explore Hazel’s three core stages, designed to make cycle patterns, weekly pregnancy milestones, and baby sleep schedules effortless to read.</p>
       </div>
 
       <div class="chapter-tabs" role="tablist" aria-label="Hazel Core Chapters">
@@ -1026,34 +997,36 @@
 
       <div class="dials-stage">
         <div class="phone-wrap">
-          <div class="phone-frame">
-            <img
-              id="dialScreenImg"
-              src="assets/screens/01a_TTC_Dial_Ovulation.png"
-              alt="Hazel Conception and Ovulation Dial"
-            >
-          </div>
-          <!-- Live Theme Preview Switcher using your uploaded theme PNGs -->
+          <img
+            id="dialScreenImg"
+            src="assets/screens/01a_TTC_Dial.png"
+            alt="Hazel Conception and Ovulation Dial"
+            class="phone-img"
+            width="288"
+            height="626"
+            decoding="async"
+          >
+          <!-- 3 Showcase Themes: Daylight, Lavender, Nightfall -->
           <div class="theme-switcher-bar" aria-label="Preview App Themes">
             <span class="theme-switcher-label">Theme:</span>
-            <button class="theme-dot-btn active" data-theme="featured" title="Featured View" style="background: linear-gradient(135deg, #F3D19C, #7B68B6);"></button>
-            <button class="theme-dot-btn" data-theme="lavender" title="Lavender Theme" style="background: #B8A9E0;"></button>
-            <button class="theme-dot-btn" data-theme="daylight" title="Daylight Theme" style="background: #EFE6D8;"></button>
+            <button class="theme-dot-btn" data-theme="daylight" title="Daylight Theme" style="background: #F2E8D9;"></button>
+            <button class="theme-dot-btn active" data-theme="lavender" title="Lavender Theme" style="background: #B8A9E0;"></button>
             <button class="theme-dot-btn" data-theme="nightfall" title="Nightfall Theme" style="background: #162035;"></button>
+            <span id="themeActiveName" class="theme-active-name">Lavender</span>
           </div>
         </div>
 
         <div class="dial-info">
-          <span id="dialStep" class="dial-info-step">Chapter 1 • Trying to Conceive</span>
-          <h3 id="dialTitle">Predict your peak fertility days with clarity.</h3>
+          <span id="dialStep" class="dial-info-step">Chapter 1 • Conception &amp; Cycle</span>
+          <h3 id="dialTitle">Know your fertile window &amp; confirm ovulation.</h3>
           <p id="dialDesc">
-            Adaptive cycle intelligence calibrated to both regular and irregular rhythms—combining calendar history with real biological ovulation signals.
+            Adapted to regular or irregular cycles using ovulation tests, morning temperature, and cervical fluid logs.
           </p>
           <div id="dialPills" class="dial-pills">
-            <div class="dial-pill"><span>✦</span> Fertile window &amp; ovulation ring</div>
-            <div class="dial-pill"><span>✦</span> BBT, LH surge &amp; cervical fluid</div>
-            <div class="dial-pill"><span>✦</span> PCOS &amp; irregular cycle support</div>
-            <div class="dial-pill"><span>✦</span> Cycle-synced nutrition ideas</div>
+            <div class="dial-pill"><span>✦</span> Peak fertility &amp; ovulation ring</div>
+            <div class="dial-pill"><span>✦</span> BBT, LH tests &amp; cervical fluid</div>
+            <div class="dial-pill"><span>✦</span> Regular &amp; irregular cycles</div>
+            <div class="dial-pill"><span>✦</span> Cycle phase nutrition ideas</div>
           </div>
         </div>
       </div>
@@ -1063,8 +1036,8 @@
     <section id="family-sync" class="unified-section">
       <div class="section-header light">
         <span class="section-kicker lav">One Shared Village</span>
-        <h2>Timeline, calendar &amp; checklists—synced across 8 caregivers.</h2>
-        <p>Partner, grandparents, or nanny join in seconds with a 6-character code across iPhone and Android—all included on one family plan.</p>
+        <h2>Timeline, calendar &amp; family circle in live sync.</h2>
+        <p>Invite your partner, grandparents, or nanny in seconds across iPhone and Android, all included on a single family plan.</p>
       </div>
 
       <div class="unified-grid">
@@ -1072,130 +1045,152 @@
           <div class="workspace-cards" role="tablist" aria-label="Unified Family Workspace">
             <div class="ws-card active" role="tab" tabindex="0" data-ws="assets/screens/07_Unified_workspaces_Unified_timeline_Daylight.png" data-alt="Hazel Unified Daily Timeline">
               <div class="ws-card-top">
-                <h3>Unified Chronological Timeline</h3>
-                <span class="ws-badge">Live Feed</span>
+                <h3>Unified Daily Timeline</h3>
+                <span class="ws-badge">Live Activity Feed</span>
               </div>
-              <p>Every nap, bottle, nursing session, pumping log, diaper change, and temperature check organized in one clean daily stream—no more 3 AM "when did he eat?" texts.</p>
+              <p>See every nap, bottle, nursing session, diaper change, and temperature check in one calm daily stream so everyone knows what happened last.</p>
             </div>
 
             <div class="ws-card" role="tab" tabindex="0" data-ws="assets/screens/08_Unified_workspaces_Unified_calendar_Nightfall.png" data-alt="Hazel Shared Family Calendar">
               <div class="ws-card-top">
                 <h3>Shared Family Calendar</h3>
-                <span class="ws-badge">Appointments &amp; Drops</span>
+                <span class="ws-badge">Visits &amp; Reminders</span>
               </div>
-              <p>Keep prenatal scans, pediatrician visits, vaccines, Vitamin D3 reminders, and family plans visible on everyone’s phone automatically.</p>
+              <p>Keep prenatal scans, pediatrician visits, vaccines, and daily vitamin drops organized and visible on everyone’s phone automatically.</p>
             </div>
 
             <div class="ws-card" role="tab" tabindex="0" data-ws="assets/screens/06_Unified_workspaces_Family_and_invites.png" data-alt="Hazel 8-Caregiver Family Circle">
               <div class="ws-card-top">
-                <h3>1 Plan = Up to 8 Family Caregivers</h3>
-                <span class="ws-badge">6-Char Invite Code</span>
+                <h3>Up to 8 Caregivers on 1 Plan</h3>
+                <span class="ws-badge">6-Digit Invite Code</span>
               </div>
-              <p>Invite up to 7 trusted caregivers with a simple code. Each member gets their own login while your workspace stays isolated with AES-256 encryption.</p>
+              <p>Share your family code with up to 7 trusted caregivers. Everyone gets their own account while your family logs stay private and encrypted.</p>
             </div>
           </div>
 
           <div class="checklist-strip">
             <span>☑️</span>
-            <div><strong>Built-in Stage Checklists:</strong> Hospital bag essentials, nursery prep, postpartum recovery, and milestone readiness—checked off together in real time.</div>
+            <div><strong>Stage Checklists Included:</strong> Hospital bag essentials, nursery setup, postpartum care, and milestone readiness you can check off together.</div>
           </div>
         </div>
 
         <div class="phone-wrap">
-          <div class="phone-frame light-shadow">
-            <img
-              id="wsScreenImg"
-              src="assets/screens/07_Unified_workspaces_Unified_timeline_Daylight.png"
-              alt="Hazel Unified Daily Timeline"
-            >
-          </div>
+          <img
+            id="wsScreenImg"
+            src="assets/screens/07_Unified_workspaces_Unified_timeline_Daylight.png"
+            alt="Hazel Unified Daily Timeline"
+            class="phone-img light-shadow"
+            width="288"
+            height="626"
+            decoding="async"
+          >
         </div>
       </div>
     </section>
 
-    <!-- 4. SUBFUNCTIONS BENTO GRID: SOFT LAVENDER -->
-    <section id="features" class="bento-section">
+    <!-- 4. SUBFUNCTIONS 3x2 GRID: FULL UNCROPPED PHONES + UNIFORM DESCRIPTIONS UNDERNEATH -->
+    <section id="features" class="features-section">
       <div class="section-header light">
-        <span class="section-kicker lav">Thoughtful Built-In Tools</span>
-        <h2>Everything else you’d normally download another app for.</h2>
-        <p>From starting solids and first teeth to soothing 3 AM soundscapes—already waiting inside Hazel.</p>
+        <span class="section-kicker lav">Built Into Every Plan</span>
+        <h2>Thoughtful tools for every little milestone.</h2>
+        <p>From first bites and tiny teeth to soothing bedtime sounds, everything you need is ready right inside Hazel.</p>
       </div>
 
-      <div class="bento-grid">
-        <!-- Wide Card 1: 100 First Solids & Big 9 Allergens -->
-        <article class="bento-card wide">
-          <div class="bento-text">
-            <span class="bento-tag">Starting Solids</span>
-            <h3>100 First Solids Dial &amp; Big 9 Allergen Ladder</h3>
-            <p>Track veggies, fruits, proteins, and grains toward 100 foods before age one—complete with step-by-step allergen safety tracking, iron-rich food pairings, and age-appropriate serving notes.</p>
-          </div>
-          <div class="bento-crop crop-solids">
-            <img src="assets/screens/04_Solids_Dial_Nightfall.png" alt="100 First Solids Progress Dial and Big 9 Allergens" loading="lazy">
-          </div>
+      <div class="features-grid-3x2">
+        <!-- Row 1, Item 1 -->
+        <article class="subfeature-card">
+          <img
+            src="assets/screens/04_Solids_Dial_Nightfall.png"
+            alt="100 First Solids Dial and Allergen Tracker"
+            class="subfeature-phone"
+            width="214"
+            height="465"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="subfeature-tag">Starting Solids</span>
+          <h3>100 First Solids &amp; Allergens</h3>
+          <p>Log veggies, fruits, grains, and proteins toward 100 foods while tracking the Big 9 allergens safely.</p>
         </article>
 
-        <!-- Card 2: Fruit & Animal Size Comparisons -->
-        <article class="bento-card">
-          <div>
-            <span class="bento-tag">Weekly Wonder</span>
-            <h3>Fruit &amp; Animal Comparisons</h3>
-            <p>See how your baby grows week by week alongside playful fruit and wildlife size perspectives.</p>
-          </div>
-          <div class="bento-crop light-crop crop-perspectives">
-            <img src="assets/screens/02_Pregnancy_Dial.png" alt="Weekly Fetus, Fruit and Animal Size Comparison" loading="lazy">
-          </div>
+        <!-- Row 1, Item 2 -->
+        <article class="subfeature-card">
+          <img
+            src="assets/screens/02_Pregnancy_Dial.png"
+            alt="Weekly Fruit and Animal Size Comparisons"
+            class="subfeature-phone"
+            width="214"
+            height="465"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="subfeature-tag">Weekly Wonder</span>
+          <h3>Fruit &amp; Animal Sizes</h3>
+          <p>Discover how big your baby is growing each week alongside fun fruit and wildlife size comparisons.</p>
         </article>
 
-        <!-- Card 3: Interactive 20-Tooth Dental Map -->
-        <article class="bento-card">
-          <div>
-            <span class="bento-tag">Teething</span>
-            <h3>20-Tooth Mirror Dental Map</h3>
-            <p>Tap any primary tooth to log budding or eruption dates with soothing stage-specific relief tips.</p>
-          </div>
-          <div class="bento-crop light-crop crop-teething">
-            <img src="assets/screens/05b_Milestones_Teething_tracker.png" alt="Interactive 20-Tooth Baby Teething Tracker" loading="lazy">
-          </div>
+        <!-- Row 1, Item 3 -->
+        <article class="subfeature-card">
+          <img
+            src="assets/screens/02_Pregnancy_Dial_Growth%20tracker.png"
+            alt="Growth Curves and Biometric Tracker"
+            class="subfeature-phone"
+            width="214"
+            height="465"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="subfeature-tag">Growth Charts</span>
+          <h3>Growth &amp; WHO Curves</h3>
+          <p>Follow pregnancy weight, fetal estimates, and baby measurements clearly along WHO reference curves.</p>
         </article>
 
-        <!-- Card 4: WHO Growth & Pregnancy Curves -->
-        <article class="bento-card">
-          <div>
-            <span class="bento-tag">Biometrics</span>
-            <h3>Growth &amp; WHO Curves</h3>
-            <p>Log maternal pregnancy weight or infant weight, length, and head circumference against clear reference curves.</p>
-          </div>
-          <div class="bento-crop light-crop crop-growth">
-            <img src="assets/screens/02_Pregnancy_Dial_Growth%20tracker.png" alt="Growth Tracker and Percentile Curves" loading="lazy">
-          </div>
+        <!-- Row 2, Item 4 -->
+        <article class="subfeature-card">
+          <img
+            src="assets/screens/05b_Milestones_Teething_tracker.png"
+            alt="Interactive 20-Tooth Baby Dental Map"
+            class="subfeature-phone"
+            width="214"
+            height="465"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="subfeature-tag">First Teeth</span>
+          <h3>20-Tooth Teething Map</h3>
+          <p>Tap any baby tooth on the mirror dental map to record budding or eruption dates and soothing tips.</p>
         </article>
 
-        <!-- Card 5: Sleep Sounds, Stats & 3 AM Red Light -->
-        <article class="bento-card">
-          <div>
-            <span class="bento-tag">Night Nursery</span>
-            <h3>Sleep Sounds &amp; 3 AM Red Light</h3>
-            <p>Play background white noise, rain, and lullabies while preserving night vision with a built-in nursery red light and sleep stats.</p>
-          </div>
-          <div class="bento-crop crop-sounds">
-            <img src="assets/screens/03d_Sleep_Sounds_Nightfall.png" alt="Nursery Sleep Sounds and Nightfall Player" loading="lazy">
-          </div>
+        <!-- Row 2, Item 5 -->
+        <article class="subfeature-card">
+          <img
+            src="assets/screens/05a_Milestones_Dial.png"
+            alt="Developmental Milestones and Play Guide"
+            class="subfeature-phone"
+            width="214"
+            height="465"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="subfeature-tag">0 to 24 Months</span>
+          <h3>Milestones &amp; Guided Play</h3>
+          <p>Celebrate motor, cognitive, speech, and social skills from birth to age two with gentle play ideas.</p>
         </article>
 
-        <!-- Wide-feel balanced Card 6: Milestones & Guided Play (spans full width on 3-col if needed, or clean 3rd col!) -->
-      </div>
-
-      <!-- Second compact highlight row for Milestones & Live Timers -->
-      <div class="bento-grid" style="margin-top: 1.35rem;">
-        <article class="bento-card wide" style="grid-column: span 3; grid-template-columns: 1.15fr 0.85fr;">
-          <div class="bento-text">
-            <span class="bento-tag">0–24 Months Development</span>
-            <h3>Milestones Ring, Guided Play &amp; Lock-Screen Timers</h3>
-            <p>Follow Motor, Cognitive, Speech, and Social skills from birth to age two with gentle floor-play ideas—paired with one-handed nursing, bottle, pumping, and fetal kick timers that stay live on your lock screen.</p>
-          </div>
-          <div class="bento-crop light-crop crop-milestones" style="aspect-ratio: 16 / 9.5;">
-            <img src="assets/screens/05a_Milestones_Dial.png" alt="Motor, Cognitive, Speech and Social Milestones Dial" loading="lazy">
-          </div>
+        <!-- Row 2, Item 6 -->
+        <article class="subfeature-card">
+          <img
+            src="assets/screens/03d_Sleep_Sounds_Nightfall.png"
+            alt="Nursery Sleep Sounds and Night Light"
+            class="subfeature-phone"
+            width="214"
+            height="465"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="subfeature-tag">Calm Nights</span>
+          <h3>Sleep Sounds &amp; Red Light</h3>
+          <p>Play calming white noise, rain, and lullabies while keeping night feeds gentle with soft red light.</p>
         </article>
       </div>
     </section>
@@ -1206,7 +1201,7 @@
         <div class="bottom-cta-copy">
           <span class="section-kicker">Ready for Calmer Routines?</span>
           <h2>Start your free trial with your whole family circle.</h2>
-          <p>Try Hazel Pro free for up to 14 days on iPhone, iPad, and Android. One subscription unlocks up to 8 caregivers—with zero ads and zero health-data selling.</p>
+          <p>Try Hazel Pro free for up to 14 days on iPhone, iPad, and Android. One subscription covers up to 8 caregivers with complete privacy and zero ads.</p>
         </div>
 
         <div class="download-hub" style="margin-bottom: 0;">
@@ -1264,7 +1259,7 @@
             <div class="qr-meta">
               <span class="qr-tag">QR Placeholder</span>
               <strong>Scan with camera</strong>
-              <span>Direct link goes live right after store approval</span>
+              <span>Activates right after store approval</span>
             </div>
           </div>
         </div>
@@ -1272,7 +1267,7 @@
     </section>
   </main>
 
-  <!-- FOOTER (All Legal, Privacy, GDPR, US Health & Deletion links preserved) -->
+  <!-- FOOTER -->
   <footer>
     <div class="footer-container">
       <div class="footer-brand">
@@ -1290,7 +1285,7 @@
         </div>
         <p>A calm, unified companion supporting growing families from fertility and pregnancy through baby sleep, first foods, and early milestones.</p>
         <div class="footer-medical-note">
-          Hazel is for informational and routine-tracking purposes only and is not a medical or contraceptive device. Always consult a qualified physician or pediatrician for medical advice.
+          Hazel is for informational and routine tracking purposes only and is not a medical or contraceptive device. Always consult a qualified physician or pediatrician for medical advice.
         </div>
       </div>
 
@@ -1319,22 +1314,28 @@
 
     <div class="footer-bottom">
       <div>© 2026 Intervada Solutions LLC. All rights reserved.</div>
-      <div>AES-256 encrypted • Zero health-data ad sharing</div>
+      <div>AES-256 encrypted • Zero health data selling</div>
     </div>
   </footer>
 
   <!-- Pre-Launch Toast Banner -->
   <div id="launchToast" class="launch-toast" role="status" aria-live="polite">
-    ✨ Hazel v1.0 is in final App Store &amp; Google Play review — launching very soon!
+    ✨ Hazel v1.0 is in final App Store &amp; Google Play review and launching soon!
   </div>
 
   <script>
     // =========================================================================
-    // PASTE LIVE STORE URLS HERE ONCE APPROVED (Leaves toast active while empty)
+    // PASTE LIVE STORE URLS HERE ONCE APPROVED
     // =========================================================================
     const STORE_LINKS = {
       ios: "",     // e.g. "https://apps.apple.com/app/id6833201529"
       android: ""  // e.g. "https://play.google.com/store/apps/details?id=com.hazel.app.hazel"
+    };
+
+    const THEME_LABELS = {
+      daylight: "Daylight",
+      lavender: "Lavender",
+      nightfall: "Nightfall"
     };
 
     // 1. Store & QR Placeholder Click Handler
@@ -1357,7 +1358,7 @@
         } else {
           e.preventDefault();
           const label = platform === 'ios' ? 'App Store' : 'Google Play';
-          showToast(`✨ Hazel is in final ${label} review — launching this month!`);
+          showToast(`✨ Hazel is in final ${label} review and launching this month!`);
         }
       });
     });
@@ -1367,92 +1368,108 @@
         if (STORE_LINKS.ios || STORE_LINKS.android) {
           window.open(STORE_LINKS.ios || STORE_LINKS.android, '_blank', 'noopener');
         } else {
-          showToast('📱 QR download code activates automatically once store review completes!');
+          showToast('📱 QR download code goes live automatically right after store approval!');
         }
       });
     });
 
-    // 2. Interactive 3-Chapter Dials + Theme Variant Switcher
+    // 2. Interactive 3-Chapter Dials + 3-Theme Switcher (Daylight, Lavender, Nightfall)
     const CHAPTER_DATA = {
       ttc: {
-        step: "Chapter 1 • Trying to Conceive",
-        title: "Predict your peak fertility days with clarity.",
-        desc: "Adaptive cycle intelligence calibrated to both regular and irregular rhythms—combining calendar history with real biological ovulation signals.",
+        defaultTheme: "lavender",
+        step: "Chapter 1 • Conception & Cycle",
+        title: "Know your fertile window & confirm ovulation.",
+        desc: "Adapted to regular or irregular cycles using ovulation tests, morning temperature, and cervical fluid logs.",
         alt: "Hazel Conception and Ovulation Dial",
         pills: [
-          "Fertile window & ovulation ring",
-          "BBT, LH surge & cervical fluid",
-          "PCOS & irregular cycle support",
-          "Cycle-synced nutrition ideas"
+          "Peak fertility & ovulation ring",
+          "BBT, LH tests & cervical fluid",
+          "Regular & irregular cycles",
+          "Cycle phase nutrition ideas"
         ],
         screens: {
-          featured: "assets/screens/01a_TTC_Dial_Ovulation.png",
-          lavender: "assets/screens/01a_TTC_Dial.png",
           daylight: "assets/screens/01a_TTC_Dial_Daylight.png",
+          lavender: "assets/screens/01a_TTC_Dial.png",
           nightfall: "assets/screens/01a_TTC_Dial_Nightfall.png"
         }
       },
       pregnancy: {
-        step: "Chapter 2 • Week-by-Week Pregnancy",
-        title: "Follow every week from positive test to hospital bag.",
-        desc: "Reassuring daily pregnancy stories, fetal size perspectives, and maternal wellness logs—with seamless one-tap graduation when baby arrives.",
+        defaultTheme: "daylight",
+        step: "Chapter 2 • Pregnancy",
+        title: "Follow your baby’s growth week by week.",
+        desc: "Gentle daily pregnancy stories, fetal size comparisons, and maternal wellness logs from your first positive test to delivery day.",
         alt: "Hazel Week-by-Week Pregnancy Dial",
         pills: [
-          "LMP, scan & Day 3 / Day 5 IVF dating",
-          "Fetus, fruit & animal comparisons",
-          "Kick counter & symptom tracking",
-          "Hydration, weight & prenatal logs"
+          "Due date, scan & IVF dating",
+          "Fetus, fruit & animal sizes",
+          "Kick counter & symptom logs",
+          "Hydration, weight & vitamins"
         ],
         screens: {
-          featured: "assets/screens/02_Pregnancy_Dial.png",
-          lavender: "assets/screens/02_Pregnancy_Dial.png",
           daylight: "assets/screens/02_Pregnancy_Dial_Daylight.png",
+          lavender: "assets/screens/02_Pregnancy_Dial.png",
           nightfall: "assets/screens/02_Pregnancy_Dial_Nightfall.png"
         }
       },
       sleep: {
-        step: "Chapter 3 • Infant Sleep & Daily Care",
-        title: "Know your baby’s next nap, bedtime and wake window.",
-        desc: "Visual 24-hour circadian sleep dials that adapt dynamically to short naps, wake times, and premature adjusted age—built for one-handed 3 AM check-ins.",
+        defaultTheme: "nightfall",
+        step: "Chapter 3 • Infant Sleep & Care",
+        title: "Know your baby’s next nap, bedtime and wake time.",
+        desc: "Adjusted to your baby’s natural biorhythm with smart wake windows, one-tap feeding timers, and soothing night tools.",
         alt: "Hazel 24-Hour Baby Sleep Dial",
         pills: [
-          "Adaptive wake windows & adjusted age",
+          "Smart wake windows & adjusted age",
           "Nursing, bottle & pumping timers",
-          "Diapers, temperature & vitamin drops",
-          "Nursery sleep sounds & 3 AM red light"
+          "Diaper, temperature & vitamin logs",
+          "Sleep sounds & soft red night light"
         ],
         screens: {
-          featured: "assets/screens/03a_Sleep_Dial_Nightfall.png",
-          lavender: "assets/screens/03a_Sleep_Dial.png",
           daylight: "assets/screens/03b_Sleep_Dial_02.png",
-          nightfall: "assets/screens/03a_Sleep_Dial_Nightfall_Option2.png"
+          lavender: "assets/screens/03a_Sleep_Dial.png",
+          nightfall: "assets/screens/03a_Sleep_Dial_Nightfall.png"
         }
       }
     };
 
     let activeChapter = 'ttc';
-    let activeTheme = 'featured';
+    let activeTheme = CHAPTER_DATA.ttc.defaultTheme;
 
     const dialImg = document.getElementById('dialScreenImg');
     const dialStep = document.getElementById('dialStep');
     const dialTitle = document.getElementById('dialTitle');
     const dialDesc = document.getElementById('dialDesc');
     const dialPills = document.getElementById('dialPills');
+    const themeActiveName = document.getElementById('themeActiveName');
     const chapterTabs = document.querySelectorAll('.chapter-tab');
     const themeBtns = document.querySelectorAll('.theme-dot-btn');
 
+    // Instant decoded swap helper so images never flicker or lag
+    function swapImageInstant(imgEl, nextSrc, nextAlt) {
+      if (imgEl.getAttribute('src') === nextSrc) return;
+      const loader = new Image();
+      loader.src = nextSrc;
+      const apply = () => {
+        imgEl.src = nextSrc;
+        if (nextAlt) imgEl.alt = nextAlt;
+      };
+      if (loader.decode) {
+        loader.decode().then(apply).catch(apply);
+      } else {
+        loader.onload = apply;
+      }
+    }
+
     function renderChapter() {
       const data = CHAPTER_DATA[activeChapter];
-      dialImg.style.opacity = '0.35';
-      setTimeout(() => {
-        dialImg.src = data.screens[activeTheme] || data.screens.featured;
-        dialImg.alt = data.alt;
-        dialImg.style.opacity = '1';
-      }, 110);
+      const nextSrc = data.screens[activeTheme] || data.screens[data.defaultTheme];
+      swapImageInstant(dialImg, nextSrc, data.alt);
 
       dialStep.textContent = data.step;
       dialTitle.textContent = data.title;
       dialDesc.textContent = data.desc;
+      themeActiveName.textContent = THEME_LABELS[activeTheme];
+      themeBtns.forEach((b) => b.classList.toggle('active', b.dataset.theme === activeTheme));
+
       dialPills.innerHTML = data.pills
         .map((p) => `<div class="dial-pill"><span>✦</span> ${p}</div>`)
         .join('');
@@ -1467,16 +1484,13 @@
         tab.classList.add('active');
         tab.setAttribute('aria-selected', 'true');
         activeChapter = tab.dataset.chapter;
-        activeTheme = 'featured';
-        themeBtns.forEach((b) => b.classList.toggle('active', b.dataset.theme === 'featured'));
+        activeTheme = CHAPTER_DATA[activeChapter].defaultTheme;
         renderChapter();
       });
     });
 
     themeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        themeBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
         activeTheme = btn.dataset.theme;
         renderChapter();
       });
@@ -1490,12 +1504,7 @@
       const activate = () => {
         wsCards.forEach((c) => c.classList.remove('active'));
         card.classList.add('active');
-        wsImg.style.opacity = '0.35';
-        setTimeout(() => {
-          wsImg.src = card.dataset.ws;
-          wsImg.alt = card.dataset.alt;
-          wsImg.style.opacity = '1';
-        }, 110);
+        swapImageInstant(wsImg, card.dataset.ws, card.dataset.alt);
       };
       card.addEventListener('click', activate);
       card.addEventListener('keydown', (e) => {
@@ -1504,6 +1513,29 @@
           activate();
         }
       });
+    });
+
+    // 4. Background Image Cache Preloader (Eliminates click lag on all tabs)
+    window.addEventListener('load', () => {
+      const urlsToCache = new Set();
+      Object.values(CHAPTER_DATA).forEach((ch) => {
+        Object.values(ch.screens).forEach((src) => urlsToCache.add(src));
+      });
+      wsCards.forEach((c) => urlsToCache.add(c.dataset.ws));
+
+      const preload = () => {
+        urlsToCache.forEach((src) => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = src;
+        });
+      };
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(preload);
+      } else {
+        setTimeout(preload, 350);
+      }
     });
   </script>
 </body>
