@@ -1,0 +1,21 @@
+# Exclude Git history & packfiles
+.git
+.git/**
+**/.git
+**/.git/**
+
+# Exclude build & OS metadata
+.wrangler
+.wrangler/**
+node_modules
+node_modules/**
+.DS_Store
+**/.DS_Store
+
+# Exclude Worker source & repo config from public static assets
+/worker.js
+/wrangler.jsonc
+/wrangler.json
+/wrangler.toml
+/README.md
+/.assetsignore
