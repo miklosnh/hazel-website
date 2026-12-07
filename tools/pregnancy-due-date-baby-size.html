@@ -10,7 +10,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pregnancy Due Date &amp; Weekly Baby Size Explorer | Hazel">
-  <meta property="og:description" content="Interactive 40-week pregnancy dial comparing your baby's exact length and weight to fruits and cute wildlife animals.">
+  <meta property="og:description" content="Interactive 40-week pregnancy dial comparing your baby's weekly length and weight to fruits and wildlife animals.">
   <meta property="og:url" content="https://thehazel.app/tools/pregnancy-due-date-baby-size.html">
   <meta property="og:image" content="https://thehazel.app/assets/screens/02_Pregnancy_Dial_Daylight.png">
 
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- SEO Structured Data: WebApplication + FAQPage -->
+  <!-- SEO Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,7 +48,7 @@
             "name": "How is my pregnancy due date calculated from my last period?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A standard pregnancy lasts 280 days (40 weeks) from the first day of your last menstrual period assuming a 28-day cycle. If your cycle is longer or shorter than 28 days, adjusting your cycle length shifts estimated ovulation and your expected due date accordingly."
+              "text": "A standard pregnancy lasts 280 days (40 weeks) from the first day of your last menstrual period assuming a 28-day cycle. Adjusting your cycle length shifts estimated ovulation and your expected due date accordingly."
             }
           },
           {
@@ -56,7 +56,7 @@
             "name": "How do you calculate an IVF due date for a Day 3 or Day 5 embryo transfer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "IVF due dates are highly precise because fertilization timing is known. For a Day 5 blastocyst transfer, add 261 days to your transfer date (266 days minus 5). For a Day 3 embryo transfer, add 263 days to your transfer date (266 days minus 3)."
+              "text": "For a Day 5 blastocyst transfer, add 261 days to your transfer date (266 days minus 5). For a Day 3 embryo transfer, add 263 days to your transfer date (266 days minus 3)."
             }
           },
           {
@@ -64,7 +64,7 @@
             "name": "Why does baby length switch from CRL to CHL at Week 14?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "During the first trimester (Weeks 4 to 13), babies stay curled up, so clinicians measure Crown-Rump Length (CRL) from head to bottom. Starting at Week 14 in the second trimester, measurements switch to Crown-Heel Length (CHL) from head to toe."
+              "text": "Through Week 13, babies stay naturally curled, so clinicians measure Crown-Rump Length (CRL) from head to bottom. Starting at Week 14, measurements switch to Crown-Heel Length (CHL) from head to toe."
             }
           }
         ]
@@ -88,7 +88,6 @@
       --text-muted: #6E6689;
       --gold: #F3D19C;
 
-      /* Hazel Pregnancy Dashboard Palette */
       --trim1: #F2727D;
       --trim2: #E0A96D;
       --trim3: #4DB6AC;
@@ -192,7 +191,7 @@
         radial-gradient(circle at 80% 20%, rgba(167, 68, 129, 0.22) 0%, transparent 50%),
         linear-gradient(165deg, var(--plum-top) 0%, var(--plum-mid) 100%);
       color: #FFFFFF;
-      padding: 2.6rem 1.5rem 5.4rem;
+      padding: 2.4rem 1.5rem 5rem;
       text-align: center;
     }
     .tool-kicker {
@@ -206,60 +205,58 @@
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
     .tool-hero h1 {
-      font-size: clamp(1.85rem, 3.8vw, 2.8rem);
+      font-size: clamp(1.85rem, 3.8vw, 2.7rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.14;
-      max-width: 760px;
-      margin: 0 auto 0.7rem;
+      max-width: 740px;
+      margin: 0 auto 0.65rem;
     }
     .tool-hero p {
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 1rem;
-      max-width: 620px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.98rem;
+      max-width: 600px;
       margin: 0 auto;
     }
 
-    /* ================= MAIN DASHBOARD WORKSPACE ================= */
+    /* ================= SINGLE-COLUMN STACKED WORKSPACE ================= */
     .workspace-wrap {
-      max-width: 1140px;
-      margin: -3.4rem auto 3rem;
+      max-width: 1120px;
+      margin: -3.1rem auto 4rem;
       padding: 0 1.25rem;
     }
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 1.5rem;
-      align-items: start;
+    .tool-stack {
+      max-width: 760px;
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
     }
-
     .panel-card {
       background: var(--lav-surface);
       border: 1px solid var(--lav-border);
       border-radius: 28px;
-      padding: 1.75rem;
-      box-shadow: 0 16px 40px -14px rgba(35, 30, 52, 0.12);
+      padding: 1.65rem 1.85rem;
+      box-shadow: 0 16px 40px -14px rgba(35, 30, 52, 0.11);
     }
 
-    /* Left Panel: Inputs & Due Date Summary */
+    /* Top Card: Compact Due Date Calculator */
     .panel-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
       flex-wrap: wrap;
     }
     .panel-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-
-    /* Metric / Imperial Toggle */
     .unit-toggle {
       display: inline-flex;
       background: var(--lav-soft);
@@ -270,10 +267,10 @@
     .unit-btn {
       border: none;
       background: transparent;
-      padding: 0.32rem 0.75rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -285,21 +282,20 @@
       box-shadow: 0 2px 6px rgba(35, 30, 52, 0.08);
     }
 
-    /* Method Tabs */
     .method-tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 0.45rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
     .method-btn {
       border: 1.5px solid var(--lav-border);
       background: #FAF8FE;
       color: var(--text-body);
-      padding: 0.62rem 0.7rem;
-      border-radius: 13px;
+      padding: 0.58rem 0.5rem;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -312,24 +308,32 @@
       color: var(--lav-primary-dark);
     }
 
-    .input-group { margin-bottom: 1rem; }
+    .inputs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      align-items: end;
+    }
+    .inputs-row.single-col {
+      grid-template-columns: 1fr;
+    }
     .input-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-      margin-bottom: 0.42rem;
+      margin-bottom: 0.38rem;
     }
     .date-input, .select-input {
       width: 100%;
       background: #F7F4FC;
       border: 1.5px solid var(--lav-border);
-      border-radius: 14px;
-      padding: 0.78rem 1rem;
+      border-radius: 13px;
+      padding: 0.7rem 0.95rem;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-dark);
       outline: none;
@@ -339,18 +343,16 @@
       border-color: var(--lav-primary);
       background: #FFFFFF;
     }
-
     .ivf-pills {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
+      gap: 0.45rem;
     }
     .ivf-pill {
       border: 1.5px solid var(--lav-border);
-      background: #FFFFFF;
-      border-radius: 12px;
-      padding: 0.58rem;
+      background: #F7F4FC;
+      border-radius: 13px;
+      padding: 0.7rem 0.5rem;
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 700;
@@ -363,47 +365,56 @@
       color: #FFFFFF;
     }
 
-    /* Due Date Result Card */
-    .edd-summary {
-      background: linear-gradient(145deg, #2D1024 0%, #1B132B 100%);
+    /* Slim Compact Due Date Summary Bar */
+    .edd-summary-compact {
+      background: linear-gradient(135deg, #2D1024 0%, #1B132B 100%);
       color: #FFFFFF;
-      border-radius: 22px;
-      padding: 1.35rem 1.4rem;
-      margin-top: 1.15rem;
-    }
-    .edd-top {
+      border-radius: 18px;
+      padding: 0.9rem 1.25rem;
+      margin-top: 1.05rem;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      margin-bottom: 0.35rem;
+    }
+    .edd-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
     .edd-kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--gold);
     }
-    .edd-countdown {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.75);
-    }
     .edd-date {
-      font-size: 1.55rem;
+      font-size: 1.22rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+    .edd-right {
+      flex: 1;
+      min-width: 210px;
+      max-width: 300px;
+    }
+    .edd-stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
     }
     .edd-progress-track {
       width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.14);
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 0.55rem;
     }
     .edd-progress-fill {
       height: 100%;
@@ -412,57 +423,52 @@
       width: 38%;
       transition: width 0.25s ease;
     }
-    .edd-stats-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.82);
-      font-weight: 600;
-    }
 
-    /* Week Explorer Slider Box */
-    .slider-box {
-      margin-top: 1.25rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--lav-border);
+    /* ================= BOTTOM CARD: INTERACTIVE 40-WEEK DIAL ================= */
+    .dial-panel {
+      background: linear-gradient(180deg, #F3EEFC 0%, #FFFFFF 46%);
+    }
+    .slider-top-bar {
+      max-width: 520px;
+      margin: 0 auto 1.15rem;
     }
     .slider-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.5rem;
     }
     .slider-header strong {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--text-dark);
     }
     .reset-week-btn {
       border: none;
-      background: var(--lav-soft);
+      background: #FFFFFF;
+      border: 1px solid var(--lav-border);
       color: var(--lav-primary-dark);
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      padding: 0.28rem 0.7rem;
+      padding: 0.24rem 0.68rem;
       border-radius: 999px;
       cursor: pointer;
       display: none;
     }
     .reset-week-btn.visible { display: inline-block; }
-
     .slider-controls {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
     .step-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1.5px solid var(--lav-border);
       background: #FFFFFF;
       color: var(--text-dark);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -481,33 +487,7 @@
       cursor: pointer;
       height: 6px;
     }
-    .trimester-jumps {
-      display: flex;
-      gap: 0.45rem;
-      margin-top: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .trim-jump {
-      flex: 1;
-      border: 1px solid var(--lav-border);
-      background: #FAF8FE;
-      border-radius: 999px;
-      padding: 0.35rem 0.5rem;
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.16s ease;
-    }
-    .trim-jump:hover { border-color: var(--lav-primary); color: var(--text-dark); }
 
-    /* ================= RIGHT PANEL: HAZEL PREGNANCY DIAL ================= */
-    .dial-panel {
-      background: linear-gradient(180deg, #F3EEFC 0%, #FFFFFF 44%);
-      position: relative;
-    }
     .dial-stage-wrap {
       display: flex;
       flex-direction: column;
@@ -516,12 +496,12 @@
     }
     .dial-svg-box {
       position: relative;
-      width: 306px;
-      height: 306px;
+      width: 310px;
+      height: 310px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 0.5rem;
+      margin: 0 auto 0.45rem;
     }
     .dial-svg {
       position: absolute;
@@ -536,10 +516,9 @@
     }
     .week-capsule:hover { opacity: 1 !important; }
 
-    /* Warm Studio-Pearl Center Stage (1:1 with Hazel App) */
     .pearl-stage {
-      width: 204px;
-      height: 204px;
+      width: 206px;
+      height: 206px;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 50%, var(--stage-center) 0%, var(--stage-mid) 65%, var(--stage-edge) 100%);
       border: 2px solid rgba(224, 169, 109, 0.55);
@@ -550,14 +529,13 @@
       position: relative;
       z-index: 2;
       overflow: hidden;
-      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+      transition: border-color 0.24s ease;
     }
     .hero-art-img {
-      width: 162px;
-      height: 162px;
+      width: 164px;
+      height: 164px;
       object-fit: contain;
       display: block;
-      transition: transform 0.24s ease, opacity 0.18s ease;
     }
     .hero-art-img.comparison-scale {
       width: 134px;
@@ -572,34 +550,34 @@
     }
 
     .dial-week-heading {
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--text-dark);
       margin-bottom: 0.15rem;
     }
     .dial-trim-sub {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--trim2);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
     .dial-hint {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
     /* Stage Perspectives: 3 Circular Lenses (Fetus | Fruit | Animal) */
     .perspectives-box {
       width: 100%;
+      max-width: 560px;
       border-top: 1px solid var(--lav-border);
       padding-top: 1.15rem;
-      margin-bottom: 1.25rem;
-      text-align: left;
+      text-align: center;
     }
     .perspectives-head {
-      margin-bottom: 0.95rem;
+      margin-bottom: 1rem;
     }
     .perspectives-head h2 {
       font-size: 0.98rem;
@@ -613,8 +591,7 @@
     .lenses-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      text-align: center;
+      gap: 0.75rem;
     }
     .lens-btn {
       background: transparent;
@@ -627,8 +604,8 @@
       padding: 0.25rem;
     }
     .lens-circle {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 1.6px solid var(--lav-border);
@@ -641,8 +618,8 @@
       transition: all 0.2s ease;
     }
     .lens-circle img {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       object-fit: contain;
       display: block;
     }
@@ -662,7 +639,7 @@
       box-shadow: 0 6px 16px rgba(226, 149, 120, 0.26);
     }
     .lens-label {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--text-dark);
       margin-bottom: 0.1rem;
@@ -671,225 +648,165 @@
     .lens-btn.active-fruit .lens-label { color: #2B8C83; }
     .lens-btn.active-animal .lens-label { color: #C26B4A; }
     .lens-sub {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
       line-height: 1.25;
     }
 
-    /* What to Expect This Week Card */
-    .expect-card {
-      width: 100%;
-      background: #FAF8FE;
-      border: 1px solid var(--lav-border);
-      border-radius: 20px;
-      padding: 1.2rem 1.25rem;
-      text-align: left;
-    }
-    .expect-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-      flex-wrap: wrap;
-    }
-    .expect-top h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text-dark);
-    }
-    .dims-pill {
-      font-size: 0.73rem;
-      font-weight: 800;
-      color: var(--lav-primary-dark);
-      background: var(--lav-soft);
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-    }
-    .organ-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--lav-primary-dark);
-      margin-bottom: 0.3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .expect-desc {
-      font-size: 0.85rem;
-      color: var(--text-body);
-      line-height: 1.52;
-      margin-bottom: 0.9rem;
-    }
-    .nutrient-box {
-      border-top: 1px solid var(--lav-border);
-      padding-top: 0.8rem;
-    }
-    .nutrient-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #267D75;
-      margin-bottom: 0.22rem;
-    }
-    .nutrient-desc {
-      font-size: 0.81rem;
-      color: var(--text-muted);
-      line-height: 1.48;
-    }
-
-    /* ================= APP BRIDGE CTA BANNER ================= */
+    /* ================= FULL-WIDTH BALANCED APP CTA + QR HUB ================= */
     .app-bridge {
-      margin-top: 1.6rem;
       background:
-        radial-gradient(circle at 88% 20%, rgba(167, 68, 129, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(167, 68, 129, 0.28) 0%, transparent 50%),
         linear-gradient(135deg, #2B0F22 0%, #0E1525 100%);
       color: #FFFFFF;
-      border-radius: 26px;
-      padding: 2rem 2.25rem;
-      display: flex;
-      justify-content: space-between;
+      border-radius: 30px;
+      padding: 2.6rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      gap: 1.75rem;
-      flex-wrap: wrap;
+      gap: 2.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 24px 48px -12px rgba(25, 14, 38, 0.28);
     }
-    .app-bridge-copy { max-width: 590px; }
-    .app-bridge-copy span {
+    .app-bridge-copy { max-width: 520px; }
+    .app-bridge-copy .kicker {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       color: var(--gold);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
     }
     .app-bridge-copy h2 {
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      margin-bottom: 0.45rem;
+      line-height: 1.18;
+      margin-bottom: 0.55rem;
     }
     .app-bridge-copy p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: rgba(255, 255, 255, 0.8);
-      line-height: 1.55;
+      line-height: 1.56;
     }
-    .bridge-actions {
+
+    /* Store Buttons + QR Card on Right Side */
+    .download-hub {
       display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
     }
-    .bridge-btn {
+    .store-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.68rem;
+    }
+    .store-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      background: #FFFFFF;
-      color: #15101E;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.96);
+      color: #120E1A;
       text-decoration: none;
-      padding: 0.78rem 1.25rem;
+      padding: 0.64rem 1.15rem;
       border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      transition: transform 0.15s ease;
-    }
-    .bridge-btn:hover { transform: translateY(-2px); }
-    .bridge-btn.gold { background: var(--gold); }
-
-    /* ================= SEO REFERENCE CHART & FAQ ================= */
-    .seo-section {
-      max-width: 1140px;
-      margin: 0 auto 4.5rem;
-      padding: 0 1.25rem;
-    }
-    .chart-card {
-      background: var(--lav-surface);
-      border: 1px solid var(--lav-border);
-      border-radius: 26px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-    }
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-    .chart-header h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-    .chart-header p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .filter-pills {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .filter-pill {
-      border: 1px solid var(--lav-border);
-      background: #FAF8FE;
-      color: var(--text-body);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
+      min-width: 196px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, background 0.2s ease;
       cursor: pointer;
     }
-    .filter-pill.active {
-      background: var(--lav-primary);
-      border-color: var(--lav-primary);
-      color: #FFFFFF;
+    .store-btn:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
     }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--lav-border);
-      border-radius: 16px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
       text-align: left;
-      font-size: 0.88rem;
     }
-    th {
-      background: var(--lav-soft);
-      padding: 0.85rem 1rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      font-size: 0.78rem;
+    .store-btn-sub {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #554D68;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      white-space: nowrap;
     }
-    td {
-      padding: 0.78rem 1rem;
-      border-top: 1px solid var(--lav-border);
-      color: var(--text-body);
-    }
-    tbody tr {
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    tbody tr:hover { background: #F8F5FE; }
-    .wk-badge {
-      display: inline-block;
+    .store-btn-main {
+      font-size: 0.98rem;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 0.2rem 0.58rem;
-      border-radius: 999px;
-      color: #FFFFFF;
+      letter-spacing: -0.02em;
     }
-    .wk-t1 { background: var(--trim1); }
-    .wk-t2 { background: var(--trim2); }
-    .wk-t3 { background: var(--trim3); }
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 0.7rem 1rem 0.7rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .qr-card:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(243, 209, 156, 0.45);
+    }
+    .qr-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 7px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .qr-center-badge {
+      position: absolute;
+      width: 23px;
+      height: 23px;
+      border-radius: 6px;
+      background: #2D1024;
+      color: #FFFFFF;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px #FFFFFF;
+    }
+    .qr-meta { max-width: 136px; }
+    .qr-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .qr-meta strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 0.18rem;
+    }
+    .qr-meta span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.3;
+      display: block;
+    }
 
     /* FAQ Grid */
     .faq-grid {
@@ -901,21 +818,21 @@
       background: var(--lav-surface);
       border: 1px solid var(--lav-border);
       border-radius: 22px;
-      padding: 1.5rem;
+      padding: 1.45rem;
     }
     .faq-card h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       color: var(--text-dark);
     }
     .faq-card p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       line-height: 1.55;
     }
 
-    /* ================= FOOTER ================= */
+    /* ================= FOOTER & TOAST ================= */
     footer {
       background: var(--footer-bg);
       color: var(--footer-text);
@@ -962,17 +879,52 @@
       font-size: 0.8rem;
     }
 
-    @media (max-width: 960px) {
-      .dashboard-grid { grid-template-columns: 1fr; }
+    .launch-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1C1429;
+      color: #FFFFFF;
+      border: 1px solid rgba(243, 209, 156, 0.45);
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      text-align: center;
+      max-width: 92vw;
+    }
+    .launch-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .app-bridge {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 2.25rem 1.75rem;
+      }
       .faq-grid { grid-template-columns: 1fr; }
-      .app-bridge { text-align: center; justify-content: center; }
-      .bridge-actions { justify-content: center; }
     }
     @media (max-width: 680px) {
       .nav-container { padding: 0.75rem 1rem; }
       nav ul { gap: 0.9rem; }
       nav ul li.hide-mobile { display: none; }
-      .panel-card, .chart-card { padding: 1.35rem 1.15rem; }
+      .panel-card { padding: 1.35rem 1.15rem; }
+      .method-tabs { grid-template-columns: repeat(2, 1fr); }
+      .inputs-row { grid-template-columns: 1fr; }
+      .edd-right { max-width: 100%; width: 100%; }
+      .qr-card { display: none; }
+      .download-hub { width: 100%; justify-content: center; }
+      .store-buttons { width: 100%; max-width: 270px; }
+      .store-btn { justify-content: center; width: 100%; }
       .footer-container { grid-template-columns: 1fr; gap: 2rem; }
     }
   </style>
@@ -1008,19 +960,18 @@
 
   <!-- HERO INTRO -->
   <section class="tool-hero">
-    <span class="tool-kicker">Interactive Pregnancy Dashboard</span>
+    <span class="tool-kicker">Interactive Pregnancy Preview</span>
     <h1>Due Date, Fruit &amp; Animal Baby Size Calculator</h1>
-    <p>Calculate your timeline by last period, IVF transfer, or ultrasound and tap any week on Hazel’s 40-week ring to compare your baby to fruits and wildlife.</p>
+    <p>Calculate your due date and explore how your baby compares to fruits and wildlife week by week.</p>
   </section>
 
-  <!-- INTERACTIVE CALCULATOR + 40-WEEK DIAL -->
   <main class="workspace-wrap">
-    <div class="dashboard-grid">
+    <div class="tool-stack">
 
-      <!-- LEFT COLUMN: DUE DATE CALCULATOR & WEEK SLIDER -->
+      <!-- 1. TOP CARD: COMPACT DUE DATE CALCULATOR -->
       <section class="panel-card" aria-label="Due Date Calculator Controls">
         <div class="panel-top-row">
-          <h2 class="panel-title">1. Calculate Your Timeline</h2>
+          <h2 class="panel-title">Calculate Your Timeline</h2>
           <div class="unit-toggle" role="group" aria-label="Measurement Units">
             <button type="button" class="unit-btn active" data-unit="metric">Metric (cm / g)</button>
             <button type="button" class="unit-btn" data-unit="imperial">Imperial (in / oz)</button>
@@ -1034,65 +985,68 @@
           <button type="button" class="method-btn" data-method="conception">Conception Date</button>
         </div>
 
-        <div class="input-group">
-          <label id="dateInputLabel" class="input-label" for="refDateInput">First Day of Last Period</label>
-          <input type="date" id="refDateInput" class="date-input">
-        </div>
+        <div id="inputsRow" class="inputs-row">
+          <div>
+            <label id="dateInputLabel" class="input-label" for="refDateInput">First Day of Last Period</label>
+            <input type="date" id="refDateInput" class="date-input">
+          </div>
 
-        <!-- LMP Cycle Length Adjuster -->
-        <div id="cycleLengthGroup" class="input-group">
-          <label class="input-label" for="cycleLengthSelect">Average Cycle Length</label>
-          <select id="cycleLengthSelect" class="select-input">
-            <option value="21">21 days</option>
-            <option value="22">22 days</option>
-            <option value="23">23 days</option>
-            <option value="24">24 days</option>
-            <option value="25">25 days</option>
-            <option value="26">26 days</option>
-            <option value="27">27 days</option>
-            <option value="28" selected>28 days (Standard)</option>
-            <option value="29">29 days</option>
-            <option value="30">30 days</option>
-            <option value="31">31 days</option>
-            <option value="32">32 days</option>
-            <option value="33">33 days</option>
-            <option value="34">34 days</option>
-            <option value="35">35 days</option>
-            <option value="36">36 days</option>
-            <option value="38">38 days</option>
-            <option value="40">40 days</option>
-          </select>
-        </div>
+          <div id="cycleLengthGroup">
+            <label class="input-label" for="cycleLengthSelect">Average Cycle Length</label>
+            <select id="cycleLengthSelect" class="select-input">
+              <option value="21">21 days</option>
+              <option value="22">22 days</option>
+              <option value="23">23 days</option>
+              <option value="24">24 days</option>
+              <option value="25">25 days</option>
+              <option value="26">26 days</option>
+              <option value="27">27 days</option>
+              <option value="28" selected>28 days (Standard)</option>
+              <option value="29">29 days</option>
+              <option value="30">30 days</option>
+              <option value="31">31 days</option>
+              <option value="32">32 days</option>
+              <option value="33">33 days</option>
+              <option value="34">34 days</option>
+              <option value="35">35 days</option>
+              <option value="36">36 days</option>
+              <option value="38">38 days</option>
+              <option value="40">40 days</option>
+            </select>
+          </div>
 
-        <!-- IVF Day 3 / Day 5 Selector -->
-        <div id="ivfGroup" class="input-group" style="display: none;">
-          <span class="input-label">Embryo Stage at Transfer</span>
-          <div class="ivf-pills">
-            <button type="button" class="ivf-pill active" data-ivf="5">Day 5 Blastocyst</button>
-            <button type="button" class="ivf-pill" data-ivf="3">Day 3 Embryo</button>
+          <div id="ivfGroup" style="display: none;">
+            <span class="input-label">Embryo Stage at Transfer</span>
+            <div class="ivf-pills">
+              <button type="button" class="ivf-pill active" data-ivf="5">Day 5 Blastocyst</button>
+              <button type="button" class="ivf-pill" data-ivf="3">Day 3 Embryo</button>
+            </div>
           </div>
         </div>
 
-        <!-- Calculated Summary Box -->
-        <div class="edd-summary">
-          <div class="edd-top">
+        <!-- Compact Horizontal Estimated Due Date Strip -->
+        <div class="edd-summary-compact">
+          <div class="edd-left">
             <span class="edd-kicker">Estimated Due Date</span>
-            <span id="eddCountdown" class="edd-countdown">175 days to go</span>
+            <span id="eddDateDisplay" class="edd-date">May 31, 2027</span>
           </div>
-          <div id="eddDateDisplay" class="edd-date">May 31, 2027</div>
-          <div class="edd-progress-track">
-            <div id="eddProgressFill" class="edd-progress-fill"></div>
-          </div>
-          <div class="edd-stats-row">
-            <span id="eddCurrentAge">Today: 15 weeks, 0 days</span>
-            <span id="eddPctLabel">38% complete</span>
+          <div class="edd-right">
+            <div class="edd-stats-row">
+              <span id="eddCurrentAge">Today: 15w 0d</span>
+              <span id="eddCountdown">175 days left • 38%</span>
+            </div>
+            <div class="edd-progress-track">
+              <div id="eddProgressFill" class="edd-progress-fill"></div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Week 4-42 Interactive Explorer Slider -->
-        <div class="slider-box">
+      <!-- 2. UNDERNEATH: INTERACTIVE 40-WEEK BABY SIZE DIAL -->
+      <section class="panel-card dial-panel" aria-label="Interactive Baby Size Dial">
+        <div class="slider-top-bar">
           <div class="slider-header">
-            <strong id="sliderLabel">2. Explore Any Week (Week 15)</strong>
+            <strong id="sliderLabel">Explore Week 15 of 40</strong>
             <button type="button" id="resetWeekBtn" class="reset-week-btn">Back to My Week</button>
           </div>
           <div class="slider-controls">
@@ -1100,20 +1054,9 @@
             <input type="range" id="weekSlider" class="week-range" min="4" max="41" value="15" aria-label="Select pregnancy week">
             <button type="button" id="nextWeekBtn" class="step-btn" aria-label="Next Week">›</button>
           </div>
-          <div class="trimester-jumps">
-            <button type="button" class="trim-jump" data-jump="8">1st Tri (W8)</button>
-            <button type="button" class="trim-jump" data-jump="15">2nd Tri (W15)</button>
-            <button type="button" class="trim-jump" data-jump="20">Halfway (W20)</button>
-            <button type="button" class="trim-jump" data-jump="32">3rd Tri (W32)</button>
-          </div>
         </div>
-      </section>
 
-      <!-- RIGHT COLUMN: 1:1 HAZEL PREGNANCY DIAL & PERSPECTIVES -->
-      <section class="panel-card dial-panel" aria-label="Interactive Baby Size Dial">
         <div class="dial-stage-wrap">
-
-          <!-- 40-Week Trimester Capsule Ring + Warm Studio-Pearl Center -->
           <div class="dial-svg-box">
             <svg id="trimesterDialSvg" class="dial-svg" viewBox="0 0 310 310" aria-hidden="true"></svg>
             <div id="pearlStage" class="pearl-stage">
@@ -1125,7 +1068,7 @@
           <div id="dialTrimSub" class="dial-trim-sub">2nd Trimester • Day 105 of 280 (38%)</div>
           <div class="dial-hint">Tap any capsule on the ring or switch perspectives below</div>
 
-          <!-- 3 Stage Perspective Lenses: Fetus | Fruit | Animal -->
+          <!-- 3 Stage Perspective Lenses Only -->
           <div class="perspectives-box">
             <div class="perspectives-head">
               <h2 id="perspHeading">Stage Perspectives • Week 15 Average</h2>
@@ -1152,94 +1095,96 @@
               </button>
             </div>
           </div>
-
-          <!-- What to Expect This Week -->
-          <div class="expect-card">
-            <div class="expect-top">
-              <h3 id="expectHeading">What to expect at 15 weeks</h3>
-              <span id="expectDimsPill" class="dims-pill">~15.0 cm • ~119 g</span>
-            </div>
-            <div class="organ-title">
-              <span>✦</span>
-              <span id="expectOrgan">Skeletal Ossification &amp; Light Perception</span>
-            </div>
-            <p id="expectDesc" class="expect-desc">
-              Bones are hardening rapidly across the skeleton, and closed eyes can already sense bright light outside the womb.
-            </p>
-            <div class="nutrient-box">
-              <div id="expectNutrientTitle" class="nutrient-title">Trimester Fuel: Calcium &amp; Vitamin K2</div>
-              <p id="expectNutrientDesc" class="nutrient-desc">
-                Directs dietary calcium into your baby’s hardening bones while protecting maternal bone density.
-              </p>
-            </div>
-          </div>
-
         </div>
       </section>
+
     </div>
 
-    <!-- APP CONVERSION BRIDGE -->
+    <!-- FULL-WIDTH BALANCED CTA BANNER WITH STORE BUTTONS + QR CODE ON THE RIGHT -->
     <section class="app-bridge">
       <div class="app-bridge-copy">
-        <span>Continue Inside Hazel</span>
-        <h2 id="bridgeHeadline">Save your Week 15 timeline and share live updates with your partner.</h2>
-        <p>Unlock daily 3-slide pregnancy stories, WHO ultrasound growth curves, fetal kick counters, hospital bag checklists, and seamless graduation into newborn sleep tracking. One plan covers up to 8 caregivers.</p>
+        <span class="kicker">Continue Inside Hazel</span>
+        <h2 id="bridgeHeadline">Unlock daily pregnancy stories, growth curves &amp; live partner sync.</h2>
+        <p>Follow your full Week 15 guide, fetal kick counter, hospital bag checklists, and graduate in one tap to 24-hour baby sleep tracking. One plan covers up to 8 caregivers.</p>
       </div>
-      <div class="bridge-actions">
-        <a href="../index.html#download" class="bridge-btn gold">Try Hazel Free for 14 Days →</a>
-        <a href="../index.html#chapters" class="bridge-btn">Explore All 3 Chapters</a>
+
+      <div class="download-hub">
+        <div class="store-buttons">
+          <a href="#download" class="store-btn js-store-link" data-store="ios">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.3c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+            </svg>
+            <span class="store-btn-text">
+              <span class="store-btn-sub">Download on the</span>
+              <span class="store-btn-main">App Store</span>
+            </span>
+          </a>
+
+          <a href="#download" class="store-btn js-store-link" data-store="android">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.49-1.31V3.124c0-.51.19-.96.49-1.31zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.25 1.25 0 0 1 0 2.168l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            <span class="store-btn-text">
+              <span class="store-btn-sub">Get it on</span>
+              <span class="store-btn-main">Google Play</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="qr-card js-qr-trigger" role="button" tabindex="0" aria-label="Scan QR code to download Hazel">
+          <div class="qr-box">
+            <svg viewBox="0 0 100 100" fill="#181224" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+              <rect x="13" y="13" width="12" height="12" rx="2"/>
+              <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+              <rect x="75" y="13" width="12" height="12" rx="2"/>
+              <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="#181224" stroke-width="5"/>
+              <rect x="13" y="75" width="12" height="12" rx="2"/>
+              <rect x="40" y="8" width="6" height="6" rx="1"/>
+              <rect x="50" y="8" width="10" height="6" rx="1"/>
+              <rect x="40" y="20" width="12" height="6" rx="1"/>
+              <rect x="8" y="40" width="10" height="6" rx="1"/>
+              <rect x="22" y="40" width="8" height="6" rx="1"/>
+              <rect x="8" y="52" width="6" height="10" rx="1"/>
+              <rect x="20" y="52" width="10" height="6" rx="1"/>
+              <rect x="68" y="40" width="8" height="6" rx="1"/>
+              <rect x="82" y="40" width="12" height="6" rx="1"/>
+              <rect x="72" y="52" width="14" height="6" rx="1"/>
+              <rect x="40" y="68" width="10" height="6" rx="1"/>
+              <rect x="56" y="68" width="8" height="12" rx="1"/>
+              <rect x="70" y="68" width="12" height="6" rx="1"/>
+              <rect x="86" y="68" width="8" height="10" rx="1"/>
+              <rect x="40" y="82" width="12" height="12" rx="2"/>
+              <rect x="68" y="84" width="16" height="10" rx="2"/>
+              <rect x="88" y="84" width="6" height="10" rx="1"/>
+            </svg>
+            <div class="qr-center-badge">h</div>
+          </div>
+          <div class="qr-meta">
+            <span class="qr-tag">Launching Soon</span>
+            <strong>Scan for Hazel</strong>
+            <span>iPhone &amp; Android • Up to 14 days free</span>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
 
-  <!-- COMPLETE WEEK 4-40 SEO CHART & FAQS -->
-  <section class="seo-section">
-    <div class="chart-card">
-      <div class="chart-header">
-        <div>
-          <h2>Week-by-Week Baby Size Chart: Fruits &amp; Animals</h2>
-          <p>Click any week below to preview that stage inside the interactive dial above.</p>
-        </div>
-        <div class="filter-pills">
-          <button type="button" class="filter-pill active" data-filter="all">All Weeks (4 to 40)</button>
-          <button type="button" class="filter-pill" data-filter="1">1st Trimester</button>
-          <button type="button" class="filter-pill" data-filter="2">2nd Trimester</button>
-          <button type="button" class="filter-pill" data-filter="3">3rd Trimester</button>
-        </div>
-      </div>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Week</th>
-              <th>Fruit Comparison</th>
-              <th>Animal Twin</th>
-              <th>Average Length</th>
-              <th>Average Weight</th>
-              <th>Key Milestone</th>
-            </tr>
-          </thead>
-          <tbody id="weeklyTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="faq-grid">
+    <!-- CONCISE DUE DATE FAQS -->
+    <section class="faq-grid" aria-label="Due Date Calculation FAQs">
       <article class="faq-card">
         <h3>How does cycle length affect my due date?</h3>
-        <p>Standard due date wheels assume a 28-day cycle with ovulation on Day 14. If your natural cycle runs 32 days, ovulation typically happens closer to Day 18, shifting your estimated due date forward by four days.</p>
+        <p>Standard due date wheels assume a 28-day cycle with ovulation around Day 14. If your natural cycle is longer or shorter, adjusting your cycle length shifts estimated ovulation and your due date to match.</p>
       </article>
       <article class="faq-card">
-        <h3>How accurate is IVF due date dating?</h3>
-        <p>IVF transfer dates offer the clearest gestational baseline because the embryo’s exact age is known. A Day 5 blastocyst adds 261 days to your transfer date, while a Day 3 embryo adds 263 days.</p>
+        <h3>How accurate is IVF transfer dating?</h3>
+        <p>IVF transfer dates offer a clear gestational baseline because the embryo stage is known. A Day 5 blastocyst adds 261 days to your transfer date, while a Day 3 embryo adds 263 days.</p>
       </article>
       <article class="faq-card">
         <h3>Why do measurements switch from CRL to CHL?</h3>
         <p>Through Week 13, babies curl naturally in the womb, so ultrasounds measure Crown-Rump Length from head to bottom. Starting at Week 14, measurements switch to full Crown-Heel Length from head to toe.</p>
       </article>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -1291,56 +1236,65 @@
     </div>
   </footer>
 
+  <div id="launchToast" class="launch-toast" role="status" aria-live="polite">
+    ✨ Hazel v1.0 is in final App Store &amp; Google Play review and launching soon!
+  </div>
+
   <script>
-    // =========================================================================
-    // 1:1 CLINICAL WEEKLY GUIDE & ASSET MAPPING FROM HAZEL APP
-    // =========================================================================
+    const STORE_LINKS = {
+      ios: "",     // Paste App Store URL once live
+      android: ""  // Paste Google Play URL once live
+    };
+
     const SUPABASE_BASE = "https://ovealvhuqkbcpbxvvtsp.supabase.co/storage/v1/object/public/app-assets";
     const LOCAL_COMP_BASE = "../assets/comparison";
 
+    // Size & comparison data only (proprietary stories & nutrition stay inside the app)
     const WEEKLY_GUIDE = {
-      1:  { mode: "PRE", mm: 0.10, fruit: "Starts at Week 4", animal: "Starts at Week 4", len_m: "Not measurable", wt_m: "Pre-conception", len_i: "Not measurable", wt_i: "Pre-conception", organ: "Cycle Day 1 & Follicular Preparation", desc: "Clinical pregnancy dating begins on the first day of your last menstrual period, about two weeks before conception occurs, as your body recruits the follicle that will become your baby.", nutrition: "Daily Folate (400 to 800 mcg)", nutrition_desc: "Builds baseline cellular folate reserves ahead of ovulation and neural tube formation." },
-      2:  { mode: "PRE", mm: 0.12, fruit: "Starts at Week 4", animal: "Starts at Week 4", len_m: "0.1 mm Ovum", wt_m: "Microscopic", len_i: "0.004 in Ovum", wt_i: "Microscopic", organ: "Ovulation & Conception Window", desc: "At the end of Week 2, your ovary releases a mature egg. When fertilized, your baby’s complete 46-chromosome genetic blueprint is set in an instant.", nutrition: "CoQ10, Zinc & Omega-3 DHA", nutrition_desc: "Supports cellular energy during egg release, fertilization, and initial cell division." },
-      3:  { mode: "PRE", mm: 0.15, fruit: "Starts at Week 4", animal: "Starts at Week 4", len_m: "0.15 mm Cluster", wt_m: "Microscopic", len_i: "0.006 in Cluster", wt_i: "Microscopic", organ: "Zygote & Blastocyst Journey", desc: "The fertilized cells divide rapidly into a microscopic blastocyst ready to implant into your uterine lining. Fruit and animal size comparisons begin at Week 4!", nutrition: "Choline, Folate & Vitamin B12", nutrition_desc: "Supports rapid DNA replication and healthy uterine receptivity for implantation." },
-      4:  { mode: "CRL", mm: 1.0,  fruit: "Poppy Seed", animal: "Baby Ladybug", len_m: "1.0 mm", wt_m: "< 1 g", len_i: "0.04 in", wt_i: "< 0.04 oz", organ: "Blastocyst Implantation & Amniotic Sac", desc: "The blastocyst has nestled into the nutrient-rich uterine lining, dividing into the embryo and the early placenta.", nutrition: "Folate (Methylfolate / Folic Acid)", nutrition_desc: "Essential for neural tube closure happening continuously over the next 21 days." },
-      5:  { mode: "CRL", mm: 2.0,  fruit: "Sesame Seed", animal: "Peacock Spider", len_m: "2.0 mm", wt_m: "< 1 g", len_i: "0.08 in", wt_i: "< 0.04 oz", organ: "Primitive Heart Tube & Neural Groove", desc: "A tiny cardiac tube begins its very first rhythmic contractions while the neural groove folds into the future brain and spinal cord.", nutrition: "Choline & Vitamin B12", nutrition_desc: "Supports rapid cellular division, neural tube closure, and early placental blood vessels." },
-      6:  { mode: "CRL", mm: 5.0,  fruit: "Sweet Pea", animal: "Micro Froglet", len_m: "5.0 mm", wt_m: "< 1 g", len_i: "0.20 in", wt_i: "< 0.04 oz", organ: "Optic Vesicles & Limb Paddle Buds", desc: "Tiny arm and leg buds sprout while optic vesicles and inner-ear passages begin forming on the sides of the head.", nutrition: "Vitamin B6 & Fresh Ginger", nutrition_desc: "Supports amino acid metabolism while naturally calming first-trimester morning nausea." },
-      7:  { mode: "CRL", mm: 10.0, fruit: "Blueberry", animal: "Sea Bunny", len_m: "10.0 mm", wt_m: "1.0 g", len_i: "0.39 in", wt_i: "0.04 oz", organ: "Rapid Brain Neurogenesis", desc: "Your baby’s brain is generating around 100,000 new neurons every minute, and tiny hand plates begin emerging.", nutrition: "DHA Omega-3 & Electrolytes", nutrition_desc: "Provides structural lipids for early brain hemisphere formation and expanding maternal plasma." },
-      8:  { mode: "CRL", mm: 16.0, fruit: "Raspberry", animal: "Pygmy Seahorse", len_m: "16.0 mm", wt_m: "1.5 g", len_i: "0.63 in", wt_i: "0.05 oz", organ: "Webbed Fingers & Taste Buds", desc: "Fingers and toes begin separating, the upper lip and nose tip form, and spontaneous gentle twitches begin.", nutrition: "Vitamin D3 & Calcium", nutrition_desc: "Lays down the early cartilage model that will soon strengthen into your baby’s skeleton." },
-      9:  { mode: "CRL", mm: 23.0, fruit: "Grape", animal: "Newborn Roborovski Hamster", len_m: "23.0 mm", wt_m: "2.5 g", len_i: "0.91 in", wt_i: "0.09 oz", organ: "Four-Chambered Heart & Eyelids", desc: "Heart valves are present and tiny eyelids now cover the developing eyes as your baby’s facial profile takes shape.", nutrition: "Iodine & Selenium", nutrition_desc: "Crucial for maternal and fetal thyroid hormone synthesis governing brain development." },
-      10: { mode: "CRL", mm: 31.0, fruit: "Strawberry", animal: "Bumblebee Bat", len_m: "31.0 mm", wt_m: "4.5 g", len_i: "1.22 in", wt_i: "0.16 oz", organ: "Transition from Embryo to Fetus", desc: "All vital organs are now formed in miniature and begin maturing. Tiny fingernails and tooth buds appear.", nutrition: "Zinc & Vitamin C", nutrition_desc: "Supports collagen synthesis for developing skin, blood vessels, and organ tissues." },
-      11: { mode: "CRL", mm: 41.0, fruit: "Fig", animal: "Dwarf Gecko", len_m: "41.0 mm", wt_m: "8.0 g", len_i: "1.61 in", wt_i: "0.28 oz", organ: "Diaphragm & Hiccup Reflexes", desc: "The diaphragm forms, allowing tiny practice hiccups and fluid breathing movements inside the amniotic sac.", nutrition: "Magnesium & Complex Carbs", nutrition_desc: "Supports smooth muscle relaxation and steady first-trimester energy." },
-      12: { mode: "CRL", mm: 54.0, fruit: "Plum", animal: "Tiny Tree Frog", len_m: "54.0 mm", wt_m: "14.0 g", len_i: "2.13 in", wt_i: "0.49 oz", organ: "Digestive Practice & Bone Marrow", desc: "White blood cells begin forming in the bone marrow, and the digestive tract practices gentle rhythmic contractions.", nutrition: "Heme Iron & Folate", nutrition_desc: "Supports red blood cell production as the placenta takes over full hormone support." },
-      13: { mode: "CRL", mm: 74.0, fruit: "Kiwi", animal: "Hummingbird", len_m: "7.4 cm", wt_m: "25.0 g", len_i: "2.91 in", wt_i: "0.88 oz", organ: "Vocal Cords & Unique Fingerprints", desc: "Delicate vocal cords are complete and one-of-a-kind fingerprints are etched onto your baby’s fingertips.", nutrition: "Complete Protein & Choline", nutrition_desc: "Fuels rapid tissue growth as you wrap up the first trimester." },
-      14: { mode: "CHL", fruit: "Peach", animal: "Baby Dwarf Hamster", len_m: "13.1 cm", wt_m: "93 g", len_i: "5.2 in", wt_i: "3.3 oz", organ: "Facial Expressions & Lanugo Fuzz", desc: "Welcome to the 2nd Trimester! Fine downy lanugo hair covers the body for warmth, and baby can squint and make expressions.", nutrition: "DHA Omega-3s & Vitamin D3", nutrition_desc: "Accelerates cerebral cortex and retinal photoreceptor development." },
-      15: { mode: "CHL", fruit: "Apple", animal: "Pygmy Possum", len_m: "15.0 cm", wt_m: "119 g", len_i: "5.9 in", wt_i: "4.2 oz", organ: "Skeletal Ossification & Light Perception", desc: "Bones are hardening rapidly across the skeleton, and closed eyes can already sense bright light outside the womb.", nutrition: "Calcium & Vitamin K2", nutrition_desc: "Directs dietary calcium into your baby’s hardening bones while protecting maternal bone density." },
-      16: { mode: "CHL", fruit: "Avocado", animal: "Baby Hedgehog (Hoglet)", len_m: "16.9 cm", wt_m: "150 g", len_i: "6.7 in", wt_i: "5.3 oz", organ: "Inner-Ear Bones & Early Flutters", desc: "Tiny middle-ear bones harden, allowing baby to hear the comforting sound of your heartbeat and muffled voice.", nutrition: "Bioavailable Iron + Vitamin C", nutrition_desc: "Supports the 50% expansion in maternal blood volume during the second trimester." },
-      17: { mode: "CHL", fruit: "Pomegranate", animal: "Sugar Glider", len_m: "18.7 cm", wt_m: "188 g", len_i: "7.4 in", wt_i: "6.6 oz", organ: "Brown Fat & Sweat Glands", desc: "Energy-rich brown fat begins depositing beneath the skin to keep your baby warm after birth.", nutrition: "Healthy Fats & Vitamin B12", nutrition_desc: "Nourishes developing adipose tissue and protective nerve insulation." },
-      18: { mode: "CHL", fruit: "Bell Pepper", animal: "Baby Chipmunk", len_m: "20.5 cm", wt_m: "232 g", len_i: "8.1 in", wt_i: "8.2 oz", organ: "Myelin Nerve Coating & Yawning", desc: "Nerves wrap in protective myelin for fast signal transmission, and baby can yawn and hiccup.", nutrition: "Choline & Marine Omega-3s", nutrition_desc: "Essential building blocks for myelin synthesis and memory development." },
-      19: { mode: "CHL", fruit: "Grapefruit", animal: "Baby Guinea Pig (Pup)", len_m: "22.2 cm", wt_m: "283 g", len_i: "8.7 in", wt_i: "10.0 oz", organ: "Vernix Protective Skin Coating", desc: "A creamy protective vernix layer forms over the skin to shield it inside the amniotic fluid.", nutrition: "Vitamin E & Zinc", nutrition_desc: "Supports fetal skin barrier integrity and placental antioxidant defense." },
-      20: { mode: "CHL", fruit: "Banana", animal: "Fennec Fox Pup", len_m: "23.9 cm", wt_m: "342 g", len_i: "9.4 in", wt_i: "12.1 oz", organ: "Halfway Milestone & Tasting Flavors", desc: "Halfway there! Baby swallows small amounts of amniotic fluid daily, tasting subtle flavors from your meals.", nutrition: "Heme Iron & Prebiotic Fiber", nutrition_desc: "Prevents mid-pregnancy iron depletion and keeps digestion comfortable." },
-      21: { mode: "CHL", fruit: "Carrot", animal: "Baby Ferret (Kit)", len_m: "25.5 cm", wt_m: "410 g", len_i: "10.0 in", wt_i: "14.5 oz", organ: "Coordinated Kicks & Rolls", desc: "Limb movements become coordinated kicks and turns as bone marrow actively produces blood cells.", nutrition: "Beta-Carotene & Iron", nutrition_desc: "Supports fetal immune cell maturation and developing vision." },
-      22: { mode: "CHL", fruit: "Sweet Potato", animal: "Bushbaby (Galago)", len_m: "27.1 cm", wt_m: "488 g", len_i: "10.7 in", wt_i: "1.08 lbs", organ: "Touch Perception & Grip Reflex", desc: "Sensory touch receptors mature across the face and hands, allowing baby to touch their face and grasp.", nutrition: "Magnesium & Potassium", nutrition_desc: "Balances fluid electrolytes and helps ease nighttime leg cramps." },
-      23: { mode: "CHL", fruit: "Mango", animal: "Baby Red Panda (Cub)", len_m: "28.6 cm", wt_m: "575 g", len_i: "11.3 in", wt_i: "1.27 lbs", organ: "Lung Capillaries & Voice Recognition", desc: "Tiny blood vessels multiply inside the lungs in preparation for breathing, and baby responds to familiar voices.", nutrition: "Vitamin C & Flavonoids", nutrition_desc: "Strengthens delicate lung capillary walls and healthy connective tissue." },
-      24: { mode: "CHL", fruit: "Corn Cob", animal: "Baby River Otter Pup", len_m: "30.1 cm", wt_m: "673 g", len_i: "11.9 in", wt_i: "1.48 lbs", organ: "Lung Surfactant & Sleep Cycles", desc: "Lungs begin producing surfactant for future breathing, and distinct baby sleep and wake cycles emerge.", nutrition: "Balanced Protein & Fiber", nutrition_desc: "Maintains steady blood sugar and sustained second-trimester energy." },
-      25: { mode: "CHL", fruit: "Acorn Squash", animal: "Baby Quokka", len_m: "31.5 cm", wt_m: "782 g", len_i: "12.4 in", wt_i: "1.72 lbs", organ: "Practice Breathing & Startle Reflex", desc: "Nostrils open to practice fluid breathing movements, and baby responds to sudden sounds.", nutrition: "Calcium, Phosphorus & D3", nutrition_desc: "Supports rapid spine and ribcage mineralization." },
-      26: { mode: "CHL", fruit: "Spaghetti Squash", animal: "Baby Bunny", len_m: "32.9 cm", wt_m: "902 g", len_i: "13.0 in", wt_i: "1.99 lbs", organ: "Eyelids Open & First Blinks", desc: "After months of staying closed, your baby’s eyelids open for the first time and practice blinking.", nutrition: "Lutein, Zeaxanthin & DHA", nutrition_desc: "Concentrates in the retina to sharpen developing eyesight." },
-      27: { mode: "CHL", fruit: "Cauliflower", animal: "Baby Koala", len_m: "34.3 cm", wt_m: "1.04 kg", len_i: "13.5 in", wt_i: "2.28 lbs", organ: "Brain Folds & Rhythmic Hiccups", desc: "The brain surface forms rich grooves and folds while gentle fetal hiccups become easy to feel.", nutrition: "Choline & Iodine", nutrition_desc: "Fuels rapid brain growth as you complete the second trimester." },
-      28: { mode: "CHL", fruit: "Eggplant", animal: "Baby Platypus", len_m: "35.6 cm", wt_m: "1.18 kg", len_i: "14.0 in", wt_i: "2.60 lbs", organ: "REM Dreaming Sleep & Eyelashes", desc: "Welcome to the 3rd Trimester! Rapid Eye Movement sleep waves show your baby is now dreaming.", nutrition: "EPA & DHA Omega-3 Surge", nutrition_desc: "Supports peak third-trimester brain and nervous system growth." },
-      29: { mode: "CHL", fruit: "Butternut Squash", animal: "Teacup Puppy", len_m: "36.9 cm", wt_m: "1.34 kg", len_i: "14.5 in", wt_i: "2.95 lbs", organ: "Soft Baby Fat & Big Stretches", desc: "Subcutaneous fat plumps out the skin while space in the womb gets cozier.", nutrition: "Quality Protein (75g+ daily)", nutrition_desc: "Provides essential amino acids for third-trimester muscle and organ growth." },
-      30: { mode: "CHL", fruit: "Cabbage", animal: "Kitten", len_m: "38.2 cm", wt_m: "1.51 kg", len_i: "15.0 in", wt_i: "3.33 lbs", organ: "Bone Marrow Red Blood Cells", desc: "Fetal bone marrow now takes full responsibility for producing red blood cells as lanugo begins shedding.", nutrition: "Iron & Vitamin B12", nutrition_desc: "Builds your baby’s personal six-month iron stores ahead of birth." },
-      31: { mode: "CHL", fruit: "Coconut", animal: "Baby Meerkat", len_m: "39.4 cm", wt_m: "1.70 kg", len_i: "15.5 in", wt_i: "3.74 lbs", organ: "All Five Senses Active", desc: "Pupils adjust to light filtering into the womb, and all five sensory pathways are active.", nutrition: "Calcium & Magnesium", nutrition_desc: "Supports the daily calcium transfer strengthening your baby’s bones." },
-      32: { mode: "CHL", fruit: "Papaya", animal: "Mini Piglet", len_m: "40.6 cm", wt_m: "1.89 kg", len_i: "16.0 in", wt_i: "4.17 lbs", organ: "Rooting & Nursing Practice", desc: "Baby practices sucking, swallowing, and breathing coordination in preparation for feeding after birth.", nutrition: "Zinc, Selenium & Choline", nutrition_desc: "Supports neuromuscular coordination and immune maturation." },
-      33: { mode: "CHL", fruit: "Pineapple", animal: "Baby Emperor Penguin", len_m: "41.8 cm", wt_m: "2.10 kg", len_i: "16.5 in", wt_i: "4.63 lbs", organ: "Maternal Antibody Transfer", desc: "Protective antibodies cross the placenta to build your baby’s newborn immune defense.", nutrition: "Vitamin C & Probiotics", nutrition_desc: "Supports antibody transfer and a healthy maternal microbiome." },
-      34: { mode: "CHL", fruit: "Cantaloupe", animal: "Baby Sea Otter", len_m: "43.0 cm", wt_m: "2.32 kg", len_i: "16.9 in", wt_i: "5.11 lbs", organ: "Mature Lung Air Sacs", desc: "Lungs are nearly mature with abundant surfactant, and fingernails now reach the fingertips.", nutrition: "Omega-3 DHA & Small Meals", nutrition_desc: "Nourishes late brain growth while keeping digestion comfortable." },
-      35: { mode: "CHL", fruit: "Honeydew Melon", animal: "Baby Lemur", len_m: "44.1 cm", wt_m: "2.54 kg", len_i: "17.4 in", wt_i: "5.60 lbs", organ: "Mature Kidneys & Liver", desc: "Kidneys are fully developed and the liver can process waste products independently.", nutrition: "Electrolytes & Hydration", nutrition_desc: "Maintains healthy amniotic fluid balance and late-pregnancy comfort." },
-      36: { mode: "CHL", fruit: "Romaine Lettuce", animal: "Baby Capybara", len_m: "45.2 cm", wt_m: "2.77 kg", len_i: "17.8 in", wt_i: "6.10 lbs", organ: "Settling Into the Pelvis", desc: "Baby often settles lower into the pelvis, giving your lungs a little more room to breathe.", nutrition: "Vitamin K1, Dates & Glycine", nutrition_desc: "Supports healthy clotting factors and late-third-trimester readiness." },
-      37: { mode: "CHL", fruit: "Swiss Chard", animal: "Golden Retriever Puppy", len_m: "46.3 cm", wt_m: "2.99 kg", len_i: "18.2 in", wt_i: "6.60 lbs", organ: "Early Term Milestone", desc: "Your baby has reached Early Term and continues plumping up by roughly half an ounce each day.", nutrition: "Slow-Release Carbs & Dates", nutrition_desc: "Builds muscle glycogen reserves for steady endurance." },
-      38: { mode: "CHL", fruit: "Mini Watermelon", animal: "Snow Leopard Cub", len_m: "47.3 cm", wt_m: "3.21 kg", len_i: "18.6 in", wt_i: "7.08 lbs", organ: "Strong Grasp & Vocal Readiness", desc: "Fat stores are complete, the grasp reflex is firm, and the lungs are ready for their first cry.", nutrition: "Magnesium, Calcium & Broth", nutrition_desc: "Supports tissue elasticity and restful sleep ahead of delivery." },
-      39: { mode: "CHL", fruit: "Pumpkin", animal: "Fluffy Spring Lamb", len_m: "48.3 cm", wt_m: "3.43 kg", len_i: "19.0 in", wt_i: "7.55 lbs", organ: "Full Term Milestone", desc: "Full Term! As lungs reach peak maturity, hormones prepare your body for labor.", nutrition: "Balanced Protein & Electrolytes", nutrition_desc: "Keeps energy and hydration reserves primed for delivery day." },
-      40: { mode: "CHL", fruit: "Watermelon", animal: "Baby Fawn", len_m: "49.2 cm", wt_m: "3.63 kg", len_i: "19.4 in", wt_i: "8.00 lbs", organ: "Due Date Week & Peak Immunity", desc: "Happy Due Date week! Baby is fully mature, protected by maternal antibodies, and ready to meet you.", nutrition: "Gentle Energy & Rest", nutrition_desc: "Supports steady stamina for delivery and early feeding." },
-      41: { mode: "CHL", fruit: "Watermelon", animal: "Baby Fawn", len_m: "50.0 cm", wt_m: "3.75 kg", len_i: "19.7 in", wt_i: "8.27 lbs", organ: "Late-Term Arrival Window", desc: "Many healthy babies take a few extra days past 40 weeks while your care team monitors comfort and readiness.", nutrition: "Electrolytes & Gentle Walks", nutrition_desc: "Supports hydration and calm stamina while awaiting labor." }
+      1:  { mode: "PRE", mm: 0.10, fruit: "Starts at Week 4", animal: "Starts at Week 4", len_m: "Not measurable", wt_m: "Pre-conception", len_i: "Not measurable", wt_i: "Pre-conception" },
+      2:  { mode: "PRE", mm: 0.12, fruit: "Starts at Week 4", animal: "Starts at Week 4", len_m: "0.1 mm Ovum", wt_m: "Microscopic", len_i: "0.004 in Ovum", wt_i: "Microscopic" },
+      3:  { mode: "PRE", mm: 0.15, fruit: "Starts at Week 4", animal: "Starts at Week 4", len_m: "0.15 mm Cluster", wt_m: "Microscopic", len_i: "0.006 in Cluster", wt_i: "Microscopic" },
+      4:  { mode: "CRL", mm: 1.0,  fruit: "Poppy Seed", animal: "Baby Ladybug", len_m: "1.0 mm", wt_m: "< 1 g", len_i: "0.04 in", wt_i: "< 0.04 oz" },
+      5:  { mode: "CRL", mm: 2.0,  fruit: "Sesame Seed", animal: "Peacock Spider", len_m: "2.0 mm", wt_m: "< 1 g", len_i: "0.08 in", wt_i: "< 0.04 oz" },
+      6:  { mode: "CRL", mm: 5.0,  fruit: "Sweet Pea", animal: "Micro Froglet", len_m: "5.0 mm", wt_m: "< 1 g", len_i: "0.20 in", wt_i: "< 0.04 oz" },
+      7:  { mode: "CRL", mm: 10.0, fruit: "Blueberry", animal: "Sea Bunny", len_m: "10.0 mm", wt_m: "1.0 g", len_i: "0.39 in", wt_i: "0.04 oz" },
+      8:  { mode: "CRL", mm: 16.0, fruit: "Raspberry", animal: "Pygmy Seahorse", len_m: "16.0 mm", wt_m: "1.5 g", len_i: "0.63 in", wt_i: "0.05 oz" },
+      9:  { mode: "CRL", mm: 23.0, fruit: "Grape", animal: "Newborn Roborovski Hamster", len_m: "23.0 mm", wt_m: "2.5 g", len_i: "0.91 in", wt_i: "0.09 oz" },
+      10: { mode: "CRL", mm: 31.0, fruit: "Strawberry", animal: "Bumblebee Bat", len_m: "31.0 mm", wt_m: "4.5 g", len_i: "1.22 in", wt_i: "0.16 oz" },
+      11: { mode: "CRL", mm: 41.0, fruit: "Fig", animal: "Dwarf Gecko", len_m: "41.0 mm", wt_m: "8.0 g", len_i: "1.61 in", wt_i: "0.28 oz" },
+      12: { mode: "CRL", mm: 54.0, fruit: "Plum", animal: "Tiny Tree Frog", len_m: "54.0 mm", wt_m: "14.0 g", len_i: "2.13 in", wt_i: "0.49 oz" },
+      13: { mode: "CRL", mm: 74.0, fruit: "Kiwi", animal: "Hummingbird", len_m: "7.4 cm", wt_m: "25.0 g", len_i: "2.91 in", wt_i: "0.88 oz" },
+      14: { mode: "CHL", fruit: "Peach", animal: "Baby Dwarf Hamster", len_m: "13.1 cm", wt_m: "93 g", len_i: "5.2 in", wt_i: "3.3 oz" },
+      15: { mode: "CHL", fruit: "Apple", animal: "Pygmy Possum", len_m: "15.0 cm", wt_m: "119 g", len_i: "5.9 in", wt_i: "4.2 oz" },
+      16: { mode: "CHL", fruit: "Avocado", animal: "Baby Hedgehog (Hoglet)", len_m: "16.9 cm", wt_m: "150 g", len_i: "6.7 in", wt_i: "5.3 oz" },
+      17: { mode: "CHL", fruit: "Pomegranate", animal: "Sugar Glider", len_m: "18.7 cm", wt_m: "188 g", len_i: "7.4 in", wt_i: "6.6 oz" },
+      18: { mode: "CHL", fruit: "Bell Pepper", animal: "Baby Chipmunk", len_m: "20.5 cm", wt_m: "232 g", len_i: "8.1 in", wt_i: "8.2 oz" },
+      19: { mode: "CHL", fruit: "Grapefruit", animal: "Baby Guinea Pig (Pup)", len_m: "22.2 cm", wt_m: "283 g", len_i: "8.7 in", wt_i: "10.0 oz" },
+      20: { mode: "CHL", fruit: "Banana", animal: "Fennec Fox Pup", len_m: "23.9 cm", wt_m: "342 g", len_i: "9.4 in", wt_i: "12.1 oz" },
+      21: { mode: "CHL", fruit: "Carrot", animal: "Baby Ferret (Kit)", len_m: "25.5 cm", wt_m: "410 g", len_i: "10.0 in", wt_i: "14.5 oz" },
+      22: { mode: "CHL", fruit: "Sweet Potato", animal: "Bushbaby (Galago)", len_m: "27.1 cm", wt_m: "488 g", len_i: "10.7 in", wt_i: "1.08 lbs" },
+      23: { mode: "CHL", fruit: "Mango", animal: "Baby Red Panda (Cub)", len_m: "28.6 cm", wt_m: "575 g", len_i: "11.3 in", wt_i: "1.27 lbs" },
+      24: { mode: "CHL", fruit: "Corn Cob", animal: "Baby River Otter Pup", len_m: "30.1 cm", wt_m: "673 g", len_i: "11.9 in", wt_i: "1.48 lbs" },
+      25: { mode: "CHL", fruit: "Acorn Squash", animal: "Baby Quokka", len_m: "31.5 cm", wt_m: "782 g", len_i: "12.4 in", wt_i: "1.72 lbs" },
+      26: { mode: "CHL", fruit: "Spaghetti Squash", animal: "Baby Bunny", len_m: "32.9 cm", wt_m: "902 g", len_i: "13.0 in", wt_i: "1.99 lbs" },
+      27: { mode: "CHL", fruit: "Cauliflower", animal: "Baby Koala", len_m: "34.3 cm", wt_m: "1.04 kg", len_i: "13.5 in", wt_i: "2.28 lbs" },
+      28: { mode: "CHL", fruit: "Eggplant", animal: "Baby Platypus", len_m: "35.6 cm", wt_m: "1.18 kg", len_i: "14.0 in", wt_i: "2.60 lbs" },
+      29: { mode: "CHL", fruit: "Butternut Squash", animal: "Teacup Puppy", len_m: "36.9 cm", wt_m: "1.34 kg", len_i: "14.5 in", wt_i: "2.95 lbs" },
+      30: { mode: "CHL", fruit: "Cabbage", animal: "Kitten", len_m: "38.2 cm", wt_m: "1.51 kg", len_i: "15.0 in", wt_i: "3.33 lbs" },
+      31: { mode: "CHL", fruit: "Coconut", animal: "Baby Meerkat", len_m: "39.4 cm", wt_m: "1.70 kg", len_i: "15.5 in", wt_i: "3.74 lbs" },
+      32: { mode: "CHL", fruit: "Papaya", animal: "Mini Piglet", len_m: "40.6 cm", wt_m: "1.89 kg", len_i: "16.0 in", wt_i: "4.17 lbs" },
+      33: { mode: "CHL", fruit: "Pineapple", animal: "Baby Emperor Penguin", len_m: "41.8 cm", wt_m: "2.10 kg", len_i: "16.5 in", wt_i: "4.63 lbs" },
+      34: { mode: "CHL", fruit: "Cantaloupe", animal: "Baby Sea Otter", len_m: "43.0 cm", wt_m: "2.32 kg", len_i: "16.9 in", wt_i: "5.11 lbs" },
+      35: { mode: "CHL", fruit: "Honeydew Melon", animal: "Baby Lemur", len_m: "44.1 cm", wt_m: "2.54 kg", len_i: "17.4 in", wt_i: "5.60 lbs" },
+      36: { mode: "CHL", fruit: "Romaine Lettuce", animal: "Baby Capybara", len_m: "45.2 cm", wt_m: "2.77 kg", len_i: "17.8 in", wt_i: "6.10 lbs" },
+      37: { mode: "CHL", fruit: "Swiss Chard", animal: "Golden Retriever Puppy", len_m: "46.3 cm", wt_m: "2.99 kg", len_i: "18.2 in", wt_i: "6.60 lbs" },
+      38: { mode: "CHL", fruit: "Mini Watermelon", animal: "Snow Leopard Cub", len_m: "47.3 cm", wt_m: "3.21 kg", len_i: "18.6 in", wt_i: "7.08 lbs" },
+      39: { mode: "CHL", fruit: "Pumpkin", animal: "Fluffy Spring Lamb", len_m: "48.3 cm", wt_m: "3.43 kg", len_i: "19.0 in", wt_i: "7.55 lbs" },
+      40: { mode: "CHL", fruit: "Watermelon", animal: "Baby Fawn", len_m: "49.2 cm", wt_m: "3.63 kg", len_i: "19.4 in", wt_i: "8.00 lbs" },
+      41: { mode: "CHL", fruit: "Watermelon", animal: "Baby Fawn", len_m: "50.0 cm", wt_m: "3.75 kg", len_i: "19.7 in", wt_i: "8.27 lbs" }
     };
+
+    const FETUS_SCALE_BOOST = { 17: 1.10, 31: 1.12, 32: 1.12, 37: 1.22, 38: 1.18 };
 
     const FRUIT_FILES = {
       7:  { local: "fruit_week07_blueberry.webp",        supa: "Pregnancy%20fetus%20comparison/Fruits/fruit_week07_blueberry.webp" },
@@ -1415,23 +1369,21 @@
       41: "animal_week40_babyfawn.webp"
     };
 
-    // State
     let isImperial = false;
-    let calcMethod = "lmp"; // lmp | ivf | edd | conception
+    let calcMethod = "lmp";
     let ivfDays = 5;
-    let calculatedDaysPassed = 105; // Default Week 15, 0 days
+    let calculatedDaysPassed = 105;
     let calculatedWeek = 15;
     let calculatedExtraDays = 0;
-    let inspectedWeek = null; // null = follow user's calculated week
-    let heroMode = "fetus"; // fetus | fruit | animal
-    let tableFilter = "all";
+    let inspectedWeek = null;
+    let heroMode = "fetus";
 
     const refDateInput = document.getElementById("refDateInput");
     const cycleSelect = document.getElementById("cycleLengthSelect");
     const weekSlider = document.getElementById("weekSlider");
     const resetWeekBtn = document.getElementById("resetWeekBtn");
+    const inputsRow = document.getElementById("inputsRow");
 
-    // Set default LMP date to 105 days ago (exact Week 15, Day 0 showcase!)
     function toInputDateStr(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -1449,13 +1401,13 @@
     const todayClean = new Date(todayNow.getFullYear(), todayNow.getMonth(), todayNow.getDate());
     refDateInput.value = toInputDateStr(addDays(todayClean, -105));
 
-    // Resolve Local GitHub path + Supabase fallback
+    // Cache-busted (?v=clean3) so newly uploaded placenta-free WebPs load immediately
     function getAssetPaths(mode, week) {
       const w = Math.min(Math.max(week, 1), 41);
       if (mode === "fetus") {
         if (w < 4) return null;
         return {
-          local: `${LOCAL_COMP_BASE}/week%20${w}.webp`,
+          local: `${LOCAL_COMP_BASE}/week%20${w}.webp?v=clean3`,
           supa: `${SUPABASE_BASE}/Pregnancy%20fetus%20comparison/Fetus/week%20${w}.webp?v=v4`
         };
       }
@@ -1478,8 +1430,9 @@
       return null;
     }
 
-    // 1:1 True-to-Scale Millimeter Caliper Pearl SVG (for early weeks without WebP)
+    let uidCounter = 0;
     function buildTrueScaleSvg(week, colorHex, compact) {
+      uidCounter += 1;
       const guide = WEEKLY_GUIDE[week] || WEEKLY_GUIDE[4];
       const mm = guide.mm || 2.0;
       const size = compact ? 52 : 168;
@@ -1516,7 +1469,7 @@
         ? (isImperial ? "~0.005 in" : "~0.1 mm")
         : (isImperial ? `${(mm / 25.4).toFixed(2)} in (${mm} mm)` : `${mm} mm`);
 
-      const gradId = `pearl_${modeId()}_${week}_${compact ? "c" : "f"}`;
+      const gradId = `pearl_${uidCounter}_${week}`;
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1537,9 +1490,6 @@
         </svg>`;
     }
 
-    let uidCounter = 0;
-    function modeId() { uidCounter += 1; return uidCounter; }
-
     function createArtworkMarkup(mode, week, compact) {
       const colorMap = { fetus: "#7B68B6", fruit: "#4DB6AC", animal: "#E29578" };
       const paths = getAssetPaths(mode, week);
@@ -1551,17 +1501,20 @@
         ? ""
         : `hero-art-img ${mode === "fetus" ? "amniotic-float" : "comparison-scale"}`;
 
+      const boost = (!compact && mode === "fetus" && FETUS_SCALE_BOOST[week])
+        ? `style="width:${Math.round(164 * FETUS_SCALE_BOOST[week])}px;height:${Math.round(164 * FETUS_SCALE_BOOST[week])}px;"`
+        : "";
+
       const guide = WEEKLY_GUIDE[week] || WEEKLY_GUIDE[15];
       const altText = mode === "fetus"
-        ? `Week ${week} fetus illustration`
+        ? `Week ${week} baby size preview`
         : (mode === "fruit" ? `${guide.fruit} size at week ${week}` : `${guide.animal} size at week ${week}`);
 
-      return `<img src="${paths.local}" alt="${altText}" class="${cls}" decoding="async"
+      return `<img src="${paths.local}" alt="${altText}" class="${cls}" ${boost} decoding="async"
         onerror="if(this.dataset.triedSupa){this.outerHTML=this.dataset.fallback;}else{this.dataset.triedSupa='1';this.src='${paths.supa}';}"
         data-fallback='${fallbackSvg.replace(/'/g, "&#39;")}'>`;
     }
 
-    // Build 40-Week Trimester Capsule Ring SVG
     function renderTrimesterRing(activeWeek, inspectWk) {
       const svg = document.getElementById("trimesterDialSvg");
       const cx = 155, cy = 155, baseR = 123;
@@ -1615,7 +1568,6 @@
       });
     }
 
-    // Core Gestational Math (280-day clinical pregnancy model)
     function computeTimeline() {
       const rawVal = refDateInput.value;
       if (!rawVal) return;
@@ -1625,8 +1577,7 @@
       let dueDate;
       if (calcMethod === "lmp") {
         const cycleLen = parseInt(cycleSelect.value, 10) || 28;
-        const cycleAdjust = cycleLen - 28;
-        dueDate = addDays(picked, 280 + cycleAdjust);
+        dueDate = addDays(picked, 280 + (cycleLen - 28));
       } else if (calcMethod === "ivf") {
         dueDate = addDays(picked, 266 - ivfDays);
       } else if (calcMethod === "conception") {
@@ -1643,23 +1594,17 @@
       calculatedWeek = Math.min(Math.max(Math.floor(totalPassed / 7), 1), 41);
       calculatedExtraDays = totalPassed % 7;
 
-      // Update EDD Summary Box
       const dateFmt = dueDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       document.getElementById("eddDateDisplay").textContent = dateFmt;
 
-      const countdownEl = document.getElementById("eddCountdown");
-      if (daysRemaining > 0) {
-        countdownEl.textContent = `${daysRemaining} days to go`;
-      } else if (daysRemaining === 0) {
-        countdownEl.textContent = "Due today!";
-      } else {
-        countdownEl.textContent = `${Math.abs(daysRemaining)} days past due date`;
-      }
-
       const pct = Math.min(Math.max(Math.round((totalPassed / 280) * 100), 1), 100);
+      const countdownText = daysRemaining > 0
+        ? `${daysRemaining} days left • ${pct}%`
+        : (daysRemaining === 0 ? `Due today! • 100%` : `${Math.abs(daysRemaining)}d past due`);
+
+      document.getElementById("eddCountdown").textContent = countdownText;
       document.getElementById("eddProgressFill").style.width = `${pct}%`;
       document.getElementById("eddCurrentAge").textContent = `Today: ${calculatedWeek}w ${calculatedExtraDays}d`;
-      document.getElementById("eddPctLabel").textContent = `${pct}% complete`;
 
       inspectedWeek = null;
       updateUI();
@@ -1676,24 +1621,18 @@
     function updateUI() {
       const displayWeek = inspectedWeek !== null ? inspectedWeek : calculatedWeek;
       const guide = WEEKLY_GUIDE[displayWeek] || WEEKLY_GUIDE[15];
-      const sliderClamped = Math.min(Math.max(displayWeek, 4), 41);
-      weekSlider.value = sliderClamped;
+      weekSlider.value = Math.min(Math.max(displayWeek, 4), 41);
 
-      document.getElementById("sliderLabel").textContent = `2. Explore Any Week (Week ${displayWeek})`;
+      document.getElementById("sliderLabel").textContent = `Explore Week ${displayWeek} of 40`;
       resetWeekBtn.classList.toggle("visible", inspectedWeek !== null && inspectedWeek !== calculatedWeek);
 
-      // Ring & Stage Border Color
       const trimColor = displayWeek <= 13 ? "#F2727D" : (displayWeek <= 27 ? "#E0A96D" : "#4DB6AC");
       const trimName = displayWeek <= 13 ? "1st Trimester" : (displayWeek <= 27 ? "2nd Trimester" : "3rd Trimester");
       renderTrimesterRing(Math.min(calculatedWeek, 40), inspectedWeek !== null ? Math.min(inspectedWeek, 40) : null);
 
-      const pearlStage = document.getElementById("pearlStage");
-      pearlStage.style.borderColor = trimColor;
-
-      // Center Artwork
+      document.getElementById("pearlStage").style.borderColor = trimColor;
       document.getElementById("heroArtworkSlot").innerHTML = createArtworkMarkup(heroMode, displayWeek, false);
 
-      // Dial Headings
       const daysShown = inspectedWeek !== null ? Math.min(displayWeek * 7, 280) : Math.min(calculatedDaysPassed, 280);
       const pctShown = Math.min(Math.max(Math.round((daysShown / 280) * 100), 1), 100);
 
@@ -1705,7 +1644,6 @@
       trimSubEl.textContent = `${trimName} • Day ${daysShown} of 280 (${pctShown}%)`;
       trimSubEl.style.color = trimColor;
 
-      // 3 Perspective Lenses
       const dimsStr = formatDims(guide);
       const wtOnly = isImperial ? guide.wt_i : guide.wt_m;
       document.getElementById("perspHeading").textContent = guide.mode === "PRE"
@@ -1731,48 +1669,8 @@
         btn.className = "lens-btn" + (m === heroMode ? ` active-${m}` : "");
       });
 
-      // What to Expect Card
-      document.getElementById("expectHeading").textContent = `What to expect at ${displayWeek} weeks`;
-      document.getElementById("expectDimsPill").textContent = dimsStr;
-      document.getElementById("expectOrgan").textContent = guide.organ;
-      document.getElementById("expectDesc").textContent = guide.desc;
-      document.getElementById("expectNutrientTitle").textContent = `Trimester Fuel: ${guide.nutrition}`;
-      document.getElementById("expectNutrientDesc").textContent = guide.nutrition_desc;
-
-      // App Bridge Headline
       document.getElementById("bridgeHeadline").textContent =
-        `Save your Week ${displayWeek} timeline and share live updates with your partner.`;
-    }
-
-    // Build SEO Reference Table (Weeks 4 to 40)
-    function renderTable() {
-      const tbody = document.getElementById("weeklyTableBody");
-      let rows = "";
-      for (let w = 4; w <= 40; w++) {
-        const tri = w <= 13 ? 1 : (w <= 27 ? 2 : 3);
-        if (tableFilter !== "all" && String(tri) !== tableFilter) continue;
-        const g = WEEKLY_GUIDE[w];
-        const len = isImperial ? g.len_i : g.len_m;
-        const wt = isImperial ? g.wt_i : g.wt_m;
-        rows += `
-          <tr data-jump-week="${w}">
-            <td><span class="wk-badge wk-t${tri}">Week ${w}</span></td>
-            <td><strong>${g.fruit}</strong></td>
-            <td><strong>${g.animal}</strong></td>
-            <td>${len} (${g.mode})</td>
-            <td>${wt}</td>
-            <td>${g.organ}</td>
-          </tr>
-        `;
-      }
-      tbody.innerHTML = rows;
-      tbody.querySelectorAll("tr").forEach((tr) => {
-        tr.addEventListener("click", () => {
-          inspectedWeek = parseInt(tr.dataset.jumpWeek, 10);
-          updateUI();
-          window.scrollTo({ top: 140, behavior: "smooth" });
-        });
-      });
+        `Unlock daily Week ${displayWeek} stories, growth curves & live partner sync.`;
     }
 
     // Event Listeners
@@ -1782,7 +1680,6 @@
         btn.classList.add("active");
         isImperial = btn.dataset.unit === "imperial";
         updateUI();
-        renderTable();
       });
     });
 
@@ -1793,8 +1690,11 @@
         calcMethod = btn.dataset.method;
 
         const labelEl = document.getElementById("dateInputLabel");
-        document.getElementById("cycleLengthGroup").style.display = calcMethod === "lmp" ? "block" : "none";
-        document.getElementById("ivfGroup").style.display = calcMethod === "ivf" ? "block" : "none";
+        const showCycle = calcMethod === "lmp";
+        const showIvf = calcMethod === "ivf";
+        document.getElementById("cycleLengthGroup").style.display = showCycle ? "block" : "none";
+        document.getElementById("ivfGroup").style.display = showIvf ? "block" : "none";
+        inputsRow.classList.toggle("single-col", !showCycle && !showIvf);
 
         if (calcMethod === "lmp") {
           labelEl.textContent = "First Day of Last Period";
@@ -1847,13 +1747,6 @@
       updateUI();
     });
 
-    document.querySelectorAll(".trim-jump").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        inspectedWeek = parseInt(btn.dataset.jump, 10);
-        updateUI();
-      });
-    });
-
     document.querySelectorAll(".lens-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const clicked = btn.dataset.mode;
@@ -1862,18 +1755,41 @@
       });
     });
 
-    document.querySelectorAll(".filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        tableFilter = pill.dataset.filter;
-        renderTable();
+    // Store & QR Toast Handler
+    const toast = document.getElementById("launchToast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 3600);
+    }
+
+    document.querySelectorAll(".js-store-link").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const platform = btn.dataset.store;
+        const liveUrl = STORE_LINKS[platform];
+        if (liveUrl) {
+          window.open(liveUrl, "_blank", "noopener");
+        } else {
+          e.preventDefault();
+          const label = platform === "ios" ? "App Store" : "Google Play";
+          showToast(`✨ Hazel is in final ${label} review and launching this month!`);
+        }
       });
     });
 
-    // Initial Boot
+    document.querySelectorAll(".js-qr-trigger").forEach((qr) => {
+      qr.addEventListener("click", () => {
+        if (STORE_LINKS.ios || STORE_LINKS.android) {
+          window.open(STORE_LINKS.ios || STORE_LINKS.android, "_blank", "noopener");
+        } else {
+          showToast("📱 QR download code goes live automatically right after store approval!");
+        }
+      });
+    });
+
     computeTimeline();
-    renderTable();
   </script>
 </body>
 </html>
